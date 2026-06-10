@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رحلة إسبانيا والبرتغال — اليوم الوطني 2026</title>
+<style>
+  :root{
+    --paper:#FBF7F0; --surface:#FFFFFF; --line:#ECE3D6;
+    --ink:#2A2622; --muted:#8A7E70;
+    --clay:#C65D3B; --clay-soft:#F6E3DA;
+    --azulejo:#2E6E8E; --azulejo-soft:#E1ECF1;
+    --gold:#D9A441; --green:#5B8A5B;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(42,38,34,.05), 0 8px 24px rgba(42,38,34,.06);
+    font-family:-apple-system,"SF Pro Text","Segoe UI",system-ui,"Geeza Pro",Tahoma,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%}
+  a{color:var(--azulejo)}
+  .wrap{max-width:920px;margin:0 auto;padding:0 16px 90px}
+
+  /* entrance animation utility */
+  .reveal{opacity:0;transform:translateY(16px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .55s ease, transform .6s cubic-bezier(.2,.75,.2,1)}
+
+  /* ---- header / hero ---- */
+  .tileband{height:9px;width:100%;
+    background:repeating-linear-gradient(135deg,var(--azulejo) 0 12px,var(--gold) 12px 16px,var(--clay) 16px 28px,var(--azulejo) 28px 32px);
+    background-size:200% 100%;opacity:.9;animation:slide 18s linear infinite}
+  @keyframes slide{to{background-position:200% 0}}
+  header.hero{
+    background:
+      radial-gradient(circle at 12% 0,rgba(46,110,142,.12),transparent 42%),
+      radial-gradient(circle at 90% 6%,rgba(198,93,59,.14),transparent 46%),
+      var(--surface);
+    border-bottom:1px solid var(--line);padding:26px 0 4px;position:relative;overflow:hidden}
+  .hero .wrap{padding-top:18px;padding-bottom:0}
+  .eyebrow{color:var(--clay);font-weight:700;letter-spacing:.14em;font-size:12px;text-transform:uppercase;margin:0 0 6px}
+  h1{margin:0;font-size:27px;font-weight:800;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:6px 0 0;font-size:15px}
+  .countdown{display:inline-flex;align-items:baseline;gap:8px;margin-top:14px;
+    background:var(--clay-soft);color:var(--clay);font-weight:800;padding:8px 14px;border-radius:999px;font-size:14px}
+  .countdown b{font-size:20px}
+
+  /* hero skyline svg with line-draw */
+  .skyline{display:block;width:100%;max-width:560px;margin:16px auto 0;height:96px}
+  .skyline path,.skyline line,.skyline circle{fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .draw path,.draw line,.draw circle{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2s ease forwards}
+  .draw g:nth-child(1) *{animation-delay:.05s}
+  .draw g:nth-child(2) *{animation-delay:.35s}
+  .draw g:nth-child(3) *{animation-delay:.65s}
+  .draw g:nth-child(4) *{animation-delay:.95s}
+  .draw g:nth-child(5) *{animation-delay:1.25s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+
+  /* ---- tabs ---- */
+  nav.tabs{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+  nav.tabs .wrap{display:flex;gap:4px;padding-top:6px;padding-bottom:0;overflow-x:auto}
+  .tab{appearance:none;border:0;background:transparent;color:var(--muted);font-weight:700;font-size:15px;
+    padding:12px 14px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;font-family:inherit;transition:color .2s}
+  .tab.active{color:var(--clay);border-bottom-color:var(--clay)}
+
+  section.page{display:none;padding-top:22px}
+  section.page.active{display:block}
+  h2.section{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--azulejo);margin:26px 0 12px;font-weight:800}
+  h2.section:first-child{margin-top:0}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .pad{padding:16px}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;text-align:center;transition:transform .2s}
+  .stat:hover{transform:translateY(-3px)}
+  .stat .n{font-size:24px;font-weight:800;color:var(--clay)}
+  .stat .l{font-size:12px;color:var(--muted);margin-top:2px}
+  @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  .route{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}
+  .city-chip{background:var(--azulejo-soft);color:var(--azulejo);font-weight:700;padding:7px 13px;border-radius:999px;font-size:14px;transition:transform .15s}
+  .city-chip:hover{transform:scale(1.05)}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+  .check{display:flex;align-items:flex-start;gap:11px;padding:11px 4px;border-bottom:1px solid var(--line)}
+  .check:last-child{border-bottom:0}
+  .check input{width:21px;height:21px;accent-color:var(--green);margin-top:1px;flex:0 0 auto}
+  .check .t{font-weight:600}
+  .check .d{font-size:13px;color:var(--muted)}
+  .check.done .t{text-decoration:line-through;color:var(--muted)}
+
+  /* ---- activities: city banners ---- */
+  .city-banner{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);margin:22px 0 0;box-shadow:var(--shadow)}
+  .city-banner .art{height:120px;display:flex;align-items:flex-end;justify-content:center;position:relative}
+  .city-banner .art svg{width:100%;height:100%;display:block}
+  .city-banner .art svg *{fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .city-banner .label{position:absolute;top:12px;inset-inline-start:14px;font-weight:800;font-size:19px;color:#fff;
+    text-shadow:0 1px 6px rgba(0,0,0,.25);letter-spacing:.01em}
+  .city-banner .acts{padding:6px 16px 4px;background:var(--surface)}
+
+  .act{padding:14px 0;border-bottom:1px solid var(--line)}
+  .act:last-child{border-bottom:0}
+  .act .top{display:flex;align-items:center;gap:10px}
+  .act .name{font-weight:700;flex:1}
+  .vote{appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;
+    padding:6px 12px;font-weight:800;cursor:pointer;color:var(--clay);font-family:inherit;font-size:14px;
+    display:flex;gap:6px;align-items:center;transition:transform .12s, background .2s, color .2s}
+  .vote:active{transform:scale(.88)}
+  .vote.voted{background:var(--clay);color:#fff;border-color:var(--clay)}
+  .vote.bump{animation:bump .35s ease}
+  @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+  .cmts{margin-top:8px}
+  .cmt{font-size:14px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin-top:6px;animation:popin .3s ease}
+  @keyframes popin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .cmt b{color:var(--azulejo)}
+  .addcmt{display:flex;gap:8px;margin-top:8px}
+  .addcmt input{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-family:inherit;font-size:14px;background:var(--surface)}
+  .addcmt button{border:0;background:var(--azulejo);color:#fff;border-radius:10px;padding:0 14px;font-weight:700;cursor:pointer;font-family:inherit}
+
+  /* ---- timeline ---- */
+  .day{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .day:last-child{border-bottom:0}
+  .daynum{flex:0 0 56px;text-align:center}
+  .daynum .ico{width:42px;height:42px;margin:0 auto 4px;border-radius:12px;background:var(--azulejo-soft);
+    display:flex;align-items:center;justify-content:center}
+  .daynum .ico svg{width:30px;height:30px}
+  .daynum .ico svg *{fill:none;stroke:var(--azulejo);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .daynum .d{font-size:20px;font-weight:800;color:var(--clay);line-height:1}
+  .daynum .m{font-size:11px;color:var(--muted);margin-top:2px}
+  .day .body .where{font-weight:800;font-size:16px}
+  .day .body .where span{font-weight:600;color:var(--azulejo);font-size:13px;margin-inline-start:6px}
+  .day .body p{margin:6px 0 0;color:#4a443d;font-size:14px}
+  .tag{display:inline-block;background:var(--clay-soft);color:var(--clay);font-size:11px;font-weight:700;
+    padding:3px 8px;border-radius:6px;margin-inline-start:6px}
+
+  /* ---- costs ---- */
+  .costrow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .costrow:last-of-type{border-bottom:0}
+  .costrow label{flex:1;font-weight:600}
+  .costrow .hint{display:block;font-size:12px;color:var(--muted);font-weight:400}
+  .costrow .euro{position:relative}
+  .costrow input[type=number]{width:120px;border:1px solid var(--line);border-radius:10px;padding:9px 11px 9px 30px;
+    font-family:inherit;font-size:15px;text-align:left;direction:ltr;background:var(--surface);font-weight:700}
+  .euro::before{content:"€";position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700}
+  .total{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:12px;margin-top:12px}
+  .total.person{background:var(--azulejo-soft)}
+  .total.group{background:var(--clay-soft)}
+  .total .lab{font-weight:700}
+  .total .val{font-weight:800;font-size:20px;direction:ltr}
+  .total.person .val{color:var(--azulejo)}
+  .total.group .val{color:var(--clay)}
+  .sar{font-size:13px;color:var(--muted);direction:ltr;text-align:left}
+  .travrow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);
+    border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+  .travrow input{width:70px;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-family:inherit;font-weight:700;font-size:15px}
+  .note{background:#FFF8E8;border:1px solid #F0DFB0;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#7a6320;margin-top:14px}
+  .personal-banner{display:flex;align-items:center;gap:8px;background:var(--azulejo);color:#fff;font-weight:700;
+    padding:9px 14px;border-radius:10px;font-size:14px;margin-bottom:4px}
+  .reset{margin-top:20px;text-align:center}
+  .reset button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:10px;
+    padding:9px 16px;cursor:pointer;font-family:inherit;font-size:13px}
+  .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none}
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="tileband"></div>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">رحلة الزملاء · إجازة اليوم الوطني</p>
+    <h1>إسبانيا والبرتغال 2026</h1>
+    <p class="sub">17 – 26 سبتمبر · لشبونة ← مدريد ← قرطبة ← غرناطة ← برشلونة</p>
+    <div class="countdown" id="countdown">…</div>
+    <svg class="skyline draw" viewBox="0 0 360 96" id="skyline" stroke="#2E6E8E" stroke-width="2.4"></svg>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap">
+    <button class="tab active" data-tab="dash">اللوحة</button>
+    <button class="tab" data-tab="acts">الأنشطة</button>
+    <button class="tab" data-tab="time">الجدول</button>
+    <button class="tab" data-tab="cost">التكاليف</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <section class="page active" id="dash">
+    <h2 class="section reveal">نظرة عامة</h2>
+    <div class="stats">
+      <div class="stat reveal"><div class="n" data-count="10">0</div><div class="l">أيام</div></div>
+      <div class="stat reveal"><div class="n" data-count="5">0</div><div class="l">مدن</div></div>
+      <div class="stat reveal"><div class="n" data-count="2">0</div><div class="l">مسافرين</div></div>
+      <div class="stat reveal"><div class="n" id="dashBudget">0</div><div class="l">تقدير/شخص €</div></div>
+    </div>
+    <h2 class="section reveal">المسار</h2>
+    <div class="card pad reveal">
+      <div class="route">
+        <span class="city-chip">لشبونة</span><span class="dot"></span>
+        <span class="city-chip">مدريد</span><span class="dot"></span>
+        <span class="city-chip">قرطبة</span><span class="dot"></span>
+        <span class="city-chip">غرناطة</span><span class="dot"></span>
+        <span class="city-chip">برشلونة</span>
+      </div>
+      <p class="sub" style="margin-top:12px">غرب ← شرق بدون رجوع. تذكرة طيران open-jaw: دخول لشبونة، خروج برشلونة.</p>
+    </div>
+    <h2 class="section reveal">الحجوزات — سوِّها بدري</h2>
+    <div class="card pad reveal" id="checklist"></div>
+  </section>
+
+  <section class="page" id="acts">
+    <h2 class="section reveal">صوّتوا واكتبوا ملاحظاتكم</h2>
+    <p class="sub reveal" style="margin-top:-4px">اضغط 👍 للأنشطة اللي تبيها، وضيف تعليق للتنسيق بينك وبين زميلك.</p>
+    <div id="actsList"></div>
+  </section>
+
+  <section class="page" id="time">
+    <h2 class="section reveal">الجدول اليومي</h2>
+    <div class="card pad reveal" id="timeline"></div>
+  </section>
+
+  <section class="page" id="cost">
+    <h2 class="section reveal">عدد المسافرين</h2>
+    <div class="travrow reveal"><span style="font-weight:700">كم شخص يتقاسم التكاليف؟</span>
+      <input type="number" id="travelers" min="1" value="2"></div>
+    <h2 class="section reveal">التكلفة للشخص الواحد (€)</h2>
+    <div class="card pad reveal" id="costInputs"></div>
+    <div class="total person reveal"><span class="lab">الإجمالي / شخص</span><span class="val" id="perPerson">€0</span></div>
+    <div class="total group reveal"><span class="lab">إجمالي المجموعة</span><span class="val" id="groupTotal">€0</span></div>
+    <div class="sar reveal" id="sarLine"></div>
+    <div class="note reveal">السكن، الأكل، والطيران المبكر هي أكبر الموفّرات. القيم قابلة للتعديل بالكامل — حدّثها كل ما تحجز شي.</div>
+    <h2 class="section reveal">التسوّق — مصروف شخصي</h2>
+    <div class="personal-banner reveal">🛍️ مصروف شخصي · غير محسوب في إجمالي الرحلة</div>
+    <div class="card pad reveal" id="shopInputs"></div>
+    <div class="total reveal" style="background:#F1EDE6"><span class="lab">إجمالي التسوّق (منفصل)</span><span class="val" id="shopTotal" style="color:var(--muted)">€0</span></div>
+    <h2 class="section reveal">سعر الصرف</h2>
+    <div class="travrow reveal"><span style="font-weight:700">1 يورو = كم ريال؟</span>
+      <input type="number" id="rate" min="0" step="0.01" value="4.05"></div>
+    <div class="reset reveal"><button id="resetBtn">إعادة ضبط كل البيانات</button></div>
+    <p class="foot">يُحفظ تلقائياً على جهازك · يعمل بدون إنترنت</p>
+  </section>
+</div>
+
+<script>
+"use strict";
+var KEY="spain2026_v2";
+
+/* ---- landmark SVGs (stroke based, inherit currentColor) ---- */
+var SVG={
+ "لشبونة":'<g><path d="M6 78 H94"/><path d="M40 78 V36 H60 V78"/><path d="M40 36 l0 -5 m5 5 l0 -5 m5 5 l0 -5 m5 5 l0 -5 m5 5 l0 -5"/><path d="M47 31 V18 H53 V31"/><path d="M47 18 l0 -4 m3 4 l0 -4 m3 4 l0 -4"/><path d="M44 78 V52 a6 6 0 0 1 12 0 V78"/><path d="M12 70 q5 -4 10 0 t10 0 t10 0"/></g>',
+ "مدريد":'<g><path d="M10 80 H90"/><path d="M22 80 V44 H78 V80"/><path d="M30 80 V58 H40 V80 M48 80 V58 H58 V80 M66 80 V58 H72"/><path d="M22 44 L50 26 L78 44"/><path d="M44 26 a6 6 0 0 1 12 0"/><path d="M50 20 V12"/><circle cx="50" cy="10" r="2"/></g>',
+ "قرطبة":'<g><path d="M8 80 H92"/><path d="M14 80 V40 M38 80 V40 M62 80 V40 M86 80 V40"/><path d="M14 40 a12 12 0 0 1 24 0 M38 40 a12 12 0 0 1 24 0 M62 40 a12 12 0 0 1 24 0"/><path d="M18 56 a8 8 0 0 1 16 0 M42 56 a8 8 0 0 1 16 0 M66 56 a8 8 0 0 1 16 0"/></g>',
+ "غرناطة":'<g><path d="M4 64 L24 44 L40 58 L60 36 L82 56 L96 46"/><path d="M30 82 V52 H64 V82"/><path d="M30 52 a17 12 0 0 1 34 0"/><path d="M40 82 V64 a7 9 0 0 1 14 0 V82"/><path d="M30 52 l0 -6 m6 6 l0 -6 m52 6 l0 -6"/></g>',
+ "برشلونة":'<g><path d="M10 82 H90"/><path d="M24 82 L30 30 L36 82"/><path d="M40 82 L46 20 L52 82"/><path d="M56 82 L62 28 L68 82"/><path d="M70 82 L74 40 L78 82"/><circle cx="30" cy="28" r="2"/><circle cx="46" cy="18" r="2"/><circle cx="62" cy="26" r="2"/></g>'
+};
+/* mini icons for timeline (use same paths scaled in 0 0 100 100 viewBox) */
+
+var DEFAULTS={
+  checklist:[
+    {id:"alhambra",t:"تذاكر قصر الحمراء",d:"تُباع قبل 3 أشهر بالضبط — التذكرة باسمك ومطابقة للجواز",done:false},
+    {id:"sagrada",t:"تذاكر ساغرادا فاميليا",d:"احجز مسبقاً",done:false},
+    {id:"intlflight",t:"طيران دولي open-jaw",d:"دخول لشبونة + خروج برشلونة",done:false},
+    {id:"lismad",t:"طيران لشبونة ← مدريد",d:"Ryanair — أرخص بالحجز المبكر",done:false},
+    {id:"madcor",t:"قطار مدريد ← قرطبة",d:"Ouigo / Iryo / AVE — يبدأ من ~€9",done:false},
+    {id:"corgra",t:"باص قرطبة ← غرناطة",d:"ALSA ~€15",done:false},
+    {id:"grabcn",t:"طيران غرناطة ← برشلونة",d:"Vueling / Ryanair",done:false},
+    {id:"stays",t:"شقق Airbnb (بمطبخ)",d:"5 إقامات — قريبة من المترو",done:false}
+  ],
+  activities:{
+    "لشبونة":["جولة مشي حرة في ألفاما","قلعة سان جورج","ترام 28","رحلة يوم إلى سينترا","حي بيليم + باستيل دي بيليم","ميرادور سانتا لوزيا"],
+    "مدريد":["بلازا مايور وبويرتا ديل سول","متحف برادو (مجاني مساءً 6–8)","حديقة ريتيرو","القصر الملكي","حي لا لاتينا للتاباس"],
+    "قرطبة":["المسجد-الكاتدرائية","الحي اليهودي والأزقة","الجسر الروماني"],
+    "غرناطة":["قصر الحمراء (الأهم)","حي البيازين","غروب ميرادور سان نيكولاس","شاي ومغرب بالبيازين"],
+    "برشلونة":["ساغرادا فاميليا","بارك غويل","الحي القوطي ولا رامبلا","شاطئ برشلونيتا","حي غراسيا وكاسا باتيو"]
+  },
+  votes:{}, comments:{},
+  costs:{"طيران دولي":600,"تنقل بين المدن":150,"سكن (9 ليالٍ)":270,"أكل":275,"تذاكر ومواصلات داخلية":150},
+  shop:{"مدريد":0,"برشلونة":0}, travelers:2, rate:4.05
+};
+var costHints={"طيران دولي":"الأكبر — احجز أبكر ينزل أكثر","تنقل بين المدن":"طيران داخلي + قطار + باص",
+  "سكن (9 ليالٍ)":"نصيبك من شقة مشتركة","أكل":"طبخ بالشقة + غداء menú del día","تذاكر ومواصلات داخلية":"الحمراء + ساغرادا + مترو"};
+
+var BANNER={"لشبونة":["#2E6E8E","#5FA0BE"],"مدريد":["#C98A2B","#E3B65C"],"قرطبة":["#B24A2E","#D97A52"],
+  "غرناطة":["#9A5A86","#C98AB0"],"برشلونة":["#3E7C63","#6BAE8C"]};
+
+var S;
+function load(){try{var r=localStorage.getItem(KEY);S=r?JSON.parse(r):JSON.parse(JSON.stringify(DEFAULTS));}
+  catch(e){S=JSON.parse(JSON.stringify(DEFAULTS));}
+  for(var k in DEFAULTS){if(!(k in S))S[k]=JSON.parse(JSON.stringify(DEFAULTS[k]));}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* count-up */
+function countUp(el,to,dur){
+  if(reduce){el.textContent=to.toLocaleString("en-US");return;}
+  var start=performance.now();
+  function step(t){var p=Math.min(1,(t-start)/dur);var v=Math.round(to*(1-Math.pow(1-p,3)));
+    el.textContent=v.toLocaleString("en-US");if(p<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+/* staggered entrance for a page */
+function animateIn(page){
+  var els=page.querySelectorAll(".reveal");
+  els.forEach(function(el){el.classList.remove("in");});
+  if(reduce){els.forEach(function(el){el.classList.add("in");});return;}
+  els.forEach(function(el,i){setTimeout(function(){el.classList.add("in");},60+i*55);});
+  page.querySelectorAll("[data-count]").forEach(function(el){countUp(el,parseInt(el.dataset.count),900);});
+}
+
+function buildSkyline(){
+  var sky=document.getElementById("skyline");
+  var order=["لشبونة","مدريد","قرطبة","غرناطة","برشلونة"];
+  var html="";var x=0;
+  order.forEach(function(c){
+    html+='<g transform="translate('+x+',6) scale(0.62)">'+SVG[c]+'</g>';x+=72;
+  });
+  sky.innerHTML=html;
+}
+
+function renderChecklist(){
+  var box=document.getElementById("checklist");box.innerHTML="";
+  S.checklist.forEach(function(item,i){
+    var row=document.createElement("label");row.className="check"+(item.done?" done":"");
+    row.innerHTML='<input type="checkbox" '+(item.done?"checked":"")+'><span><span class="t">'+item.t+'</span><br><span class="d">'+item.d+'</span></span>';
+    row.querySelector("input").addEventListener("change",function(){S.checklist[i].done=this.checked;save();renderChecklist();});
+    box.appendChild(row);
+  });
+}
+
+function renderActs(){
+  var box=document.getElementById("actsList");box.innerHTML="";
+  Object.keys(S.activities).forEach(function(city){
+    var g=BANNER[city]||["#2E6E8E","#5FA0BE"];
+    var banner=document.createElement("div");banner.className="city-banner reveal";
+    banner.innerHTML='<div class="art" style="background:linear-gradient(160deg,'+g[0]+','+g[1]+')">'+
+      '<div class="label">'+city+'</div>'+
+      '<svg viewBox="0 0 100 90" stroke="rgba(255,255,255,.92)" stroke-width="2.2">'+SVG[city]+'</svg></div>'+
+      '<div class="acts"></div>';
+    var holder=banner.querySelector(".acts");
+    S.activities[city].forEach(function(name){
+      var key=city+"::"+name;var votes=S.votes[key]||0;var voted=!!S.votes["_me_"+key];
+      var act=document.createElement("div");act.className="act";
+      var top=document.createElement("div");top.className="top";
+      top.innerHTML='<span class="name">'+name+'</span><button class="vote'+(voted?" voted":"")+'">👍 <span>'+votes+'</span></button>';
+      act.appendChild(top);
+      top.querySelector(".vote").addEventListener("click",function(){
+        var b=this;
+        if(S.votes["_me_"+key]){S.votes[key]=Math.max(0,(S.votes[key]||0)-1);delete S.votes["_me_"+key];}
+        else{S.votes[key]=(S.votes[key]||0)+1;S.votes["_me_"+key]=1;b.classList.add("bump");}
+        save();renderActs();
+      });
+      var cmts=document.createElement("div");cmts.className="cmts";
+      (S.comments[key]||[]).forEach(function(c){var d=document.createElement("div");d.className="cmt";d.innerHTML='<b>'+c.who+':</b> '+c.text;cmts.appendChild(d);});
+      var add=document.createElement("div");add.className="addcmt";
+      add.innerHTML='<input placeholder="أضف تعليق…"><button>إرسال</button>';
+      var inp=add.querySelector("input");
+      add.querySelector("button").addEventListener("click",function(){var t=inp.value.trim();if(!t)return;
+        if(!S.comments[key])S.comments[key]=[];S.comments[key].push({who:"أنا",text:t});save();renderActs();});
+      inp.addEventListener("keydown",function(e){if(e.key==="Enter")add.querySelector("button").click();});
+      cmts.appendChild(add);act.appendChild(cmts);holder.appendChild(act);
+    });
+    box.appendChild(banner);
+  });
+}
+
+var DAYS=[
+  {d:17,m:"خميس",w:"الوصول لشبونة",c:"لشبونة",ico:"لشبونة",p:"طيران من الرياض بترانزيت واحد. راحة ومشي حر بالباكسا وألفاما.",t:"مجاني"},
+  {d:18,m:"جمعة",w:"لشبونة",c:"لشبونة",ico:"لشبونة",p:"جولة مشي حرة، ترام 28، الميرادورات والإطلالات.",t:"اقتصادي"},
+  {d:19,m:"سبت",w:"لشبونة / سينترا",c:"رحلة يوم",ico:"لشبونة",p:"قطار محلي لسينترا (~€5). حدائق وإطلالات مجانية.",t:""},
+  {d:20,m:"أحد",w:"لشبونة ← مدريد",c:"طيران",ico:"مدريد",p:"رحلة Ryanair صباحية. العصر: بلازا مايور وغران فيا مشي.",t:"~€30–50"},
+  {d:21,m:"إثنين",w:"مدريد",c:"مدريد",ico:"مدريد",p:"برادو مجاني 6–8م، ريينا صوفيا مجاني 7–9م. ريتيرو والقصر من برّه.",t:"مجاني مساءً"},
+  {d:22,m:"ثلاثاء",w:"مدريد ← قرطبة ← غرناطة",c:"قطار + باص",ico:"قرطبة",p:"قطار سريع لقرطبة (~€9 مبكراً)، جولة المسجد-الكاتدرائية، ثم باص ALSA لغرناطة.",t:""},
+  {d:23,m:"أربعاء",w:"غرناطة — اليوم الوطني 🇸🇦",c:"غرناطة",ico:"غرناطة",p:"قصر الحمراء صباحاً (~€18). العصر: البيازين وغروب ميرادور سان نيكولاس.",t:""},
+  {d:24,m:"خميس",w:"غرناطة ← برشلونة",c:"طيران",ico:"برشلونة",p:"رحلة Vueling/Ryanair. العصر: الحي القوطي ولا رامبلا.",t:"~€30–60"},
+  {d:25,m:"جمعة",w:"برشلونة",c:"برشلونة",ico:"برشلونة",p:"ساغرادا فاميليا، بارك غويل، حي غراسيا، الشاطئ.",t:""},
+  {d:26,m:"سبت",w:"برشلونة ← الرياض",c:"المغادرة",ico:"برشلونة",p:"صباح حر / تسوّق، ثم المطار.",t:""}
+];
+function renderTimeline(){
+  var box=document.getElementById("timeline");box.innerHTML="";
+  DAYS.forEach(function(x){
+    var row=document.createElement("div");row.className="day";
+    row.innerHTML='<div class="daynum"><div class="ico"><svg viewBox="0 0 100 90">'+SVG[x.ico]+'</svg></div>'+
+      '<div class="d">'+x.d+'</div><div class="m">سبتمبر · '+x.m+'</div></div>'+
+      '<div class="body"><div class="where">'+x.w+'<span>'+x.c+'</span></div>'+
+      '<p>'+x.p+(x.t?'<span class="tag">'+x.t+'</span>':'')+'</p></div>';
+    box.appendChild(row);
+  });
+}
+
+function fmt(n){return "€"+Math.round(n).toLocaleString("en-US");}
+function renderCosts(){
+  var box=document.getElementById("costInputs");box.innerHTML="";
+  Object.keys(S.costs).forEach(function(cat){
+    var row=document.createElement("div");row.className="costrow";
+    row.innerHTML='<label>'+cat+'<span class="hint">'+(costHints[cat]||"")+'</span></label><span class="euro"><input type="number" min="0" value="'+S.costs[cat]+'"></span>';
+    row.querySelector("input").addEventListener("input",function(){S.costs[cat]=parseFloat(this.value)||0;save();calc();});
+    box.appendChild(row);
+  });
+  var shop=document.getElementById("shopInputs");shop.innerHTML="";
+  Object.keys(S.shop).forEach(function(city){
+    var row=document.createElement("div");row.className="costrow";
+    row.innerHTML='<label>تسوّق '+city+'</label><span class="euro"><input type="number" min="0" value="'+S.shop[city]+'"></span>';
+    row.querySelector("input").addEventListener("input",function(){S.shop[city]=parseFloat(this.value)||0;save();calc();});
+    shop.appendChild(row);
+  });
+  document.getElementById("travelers").value=S.travelers;
+  document.getElementById("rate").value=S.rate;calc();
+}
+function calc(){
+  var per=0;Object.keys(S.costs).forEach(function(c){per+=S.costs[c];});
+  var grp=per*(S.travelers||1);var shopT=0;Object.keys(S.shop).forEach(function(c){shopT+=S.shop[c];});
+  document.getElementById("perPerson").textContent=fmt(per);
+  document.getElementById("groupTotal").textContent=fmt(grp);
+  document.getElementById("shopTotal").textContent=fmt(shopT);
+  document.getElementById("dashBudget").textContent=Math.round(per).toLocaleString("en-US");
+  document.getElementById("dashBudget").dataset.count=Math.round(per);
+  var r=S.rate||0;
+  document.getElementById("sarLine").textContent="≈ "+Math.round(per*r).toLocaleString("en-US")+" ريال/شخص · "+Math.round(grp*r).toLocaleString("en-US")+" ريال للمجموعة";
+}
+
+function initTabs(){
+  var tabs=document.querySelectorAll(".tab");
+  tabs.forEach(function(t){
+    t.addEventListener("click",function(){
+      tabs.forEach(function(x){x.classList.remove("active");});t.classList.add("active");
+      document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active");});
+      var pg=document.getElementById(t.dataset.tab);pg.classList.add("active");
+      window.scrollTo(0,0);animateIn(pg);
+    });
+  });
+}
+
+load();buildSkyline();initTabs();
+(function(){var trip=new Date("2026-09-17T00:00:00"),now=new Date();
+  var days=Math.ceil((trip-now)/86400000);var el=document.getElementById("countdown");
+  if(days>0)el.innerHTML='باقي <b>'+days+'</b> يوم على الرحلة';
+  else if(days===0)el.innerHTML='الرحلة اليوم! 🎉';else el.innerHTML='ذكريات حلوة';})();
+renderChecklist();renderActs();renderTimeline();renderCosts();
+animateIn(document.getElementById("dash"));
+
+document.getElementById("travelers").addEventListener("input",function(){S.travelers=parseInt(this.value)||1;save();calc();});
+document.getElementById("rate").addEventListener("input",function(){S.rate=parseFloat(this.value)||0;save();calc();});
+document.getElementById("resetBtn").addEventListener("click",function(){
+  if(confirm("متأكد؟ بترجع كل البيانات لوضعها الأصلي.")){localStorage.removeItem(KEY);load();renderChecklist();renderActs();renderCosts();}
+});
+</script>
+</body>
+</html>
