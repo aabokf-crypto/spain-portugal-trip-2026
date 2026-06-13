@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>رحلة إسبانيا والبرتغال 2026 — عرض الرحلة</title>
+<title>عرض رحلة اليوم الوطني 2026 — وجهتان</title>
 <style>
   :root{
     --paper:#FBF7F0; --surface:#FFFFFF; --line:#EBE2D4;
@@ -19,45 +19,40 @@
   .wrap{max-width:960px;margin:0 auto;padding:0 16px 96px}
   .reveal{opacity:0;transform:translateY(18px)}
   .reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .65s cubic-bezier(.2,.75,.2,1)}
-
   .tileband{height:9px;background:repeating-linear-gradient(135deg,var(--azulejo) 0 12px,var(--gold) 12px 16px,var(--clay) 16px 28px,var(--azulejo) 28px 32px);background-size:200% 100%;animation:slide 20s linear infinite}
   @keyframes slide{to{background-position:200% 0}}
-
   header.hero{background:radial-gradient(circle at 14% 0,rgba(46,110,142,.13),transparent 44%),radial-gradient(circle at 88% 8%,rgba(198,93,59,.15),transparent 46%),var(--surface);border-bottom:1px solid var(--line);padding:30px 0 26px;overflow:hidden}
-  .badge{display:inline-block;background:var(--gold-soft);color:#7a5d16;font-weight:800;font-size:12px;letter-spacing:.12em;padding:6px 12px;border-radius:999px;text-transform:uppercase}
+  .badge{display:inline-block;background:var(--gold-soft);color:#7a5d16;font-weight:800;font-size:12px;letter-spacing:.1em;padding:6px 12px;border-radius:999px}
   .toggle{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin-top:16px;box-shadow:var(--shadow)}
-  .toggle button{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:13px;padding:8px 14px;border-radius:999px;cursor:pointer;font-family:inherit;transition:all .2s}
+  .toggle button{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:13px;padding:9px 16px;border-radius:999px;cursor:pointer;font-family:inherit;transition:all .2s}
   .toggle button.active{background:var(--clay);color:#fff}
   .cmpnote{margin:10px 0 0;font-size:13.5px;color:#6a6256;font-weight:600}
-  h1{margin:12px 0 0;font-size:32px;font-weight:800;letter-spacing:-.015em;line-height:1.15}
-  .lede{color:#5a5247;margin:10px 0 0;font-size:16px;max-width:640px}
+  h1{margin:12px 0 0;font-size:31px;font-weight:800;letter-spacing:-.015em;line-height:1.16}
+  .lede{color:#5a5247;margin:10px 0 0;font-size:16px;max-width:660px}
   .hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
   .pill{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;box-shadow:var(--shadow)}
   .pill b{color:var(--clay)}
   .skyline{display:block;width:100%;max-width:620px;margin:18px auto 0;height:104px}
   .skyline *{fill:none;stroke-linecap:round;stroke-linejoin:round}
   .draw path,.draw line{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 2.2s ease forwards}
-  .draw g:nth-child(1) *{animation-delay:.1s}.draw g:nth-child(2) *{animation-delay:.4s}
-  .draw g:nth-child(3) *{animation-delay:.7s}.draw g:nth-child(4) *{animation-delay:1s}.draw g:nth-child(5) *{animation-delay:1.3s}
+  .draw g:nth-child(1) *{animation-delay:.1s}.draw g:nth-child(2) *{animation-delay:.45s}
+  .draw g:nth-child(3) *{animation-delay:.8s}.draw g:nth-child(4) *{animation-delay:1.1s}.draw g:nth-child(5) *{animation-delay:1.4s}
   @keyframes draw{to{stroke-dashoffset:0}}
-
   nav.tabs{position:sticky;top:0;z-index:30;background:rgba(251,247,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   nav.tabs .wrap{display:flex;gap:2px;padding:6px 16px 0;overflow-x:auto}
   .tab{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:15px;padding:12px 13px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;font-family:inherit;transition:color .2s}
   .tab.active{color:var(--clay);border-bottom-color:var(--clay)}
-
   section.page{display:none;padding-top:24px}
   section.page.active{display:block}
-  h2.sec{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--azulejo);margin:28px 0 12px;font-weight:800}
+  h2.sec{font-size:13px;letter-spacing:.14em;color:var(--azulejo);margin:28px 0 12px;font-weight:800}
   h2.sec:first-child{margin-top:4px}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
   .pad{padding:18px}
-
-  /* overview */
   .why{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
   @media(max-width:620px){.why{grid-template-columns:1fr}}
   .why .c{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
   .why .c .ic{width:40px;height:40px;margin-bottom:8px}
+  .why .c .ic *{fill:none;stroke:var(--clay);stroke-width:2.3;stroke-linejoin:round;stroke-linecap:round}
   .why .c h3{margin:0 0 4px;font-size:16px}
   .why .c p{margin:0;color:#5a5247;font-size:14px}
   .bignum{display:flex;align-items:baseline;gap:8px;margin:6px 0}
@@ -67,8 +62,6 @@
   .chip{background:var(--azulejo-soft);color:var(--azulejo);font-weight:700;padding:7px 13px;border-radius:999px;font-size:14px;transition:transform .15s}
   .chip:hover{transform:scale(1.06)}
   .dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
-
-  /* destination postcard */
   .dest{margin:20px 0 0}
   .postcard{position:relative;height:200px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
   .postcard .sky{position:absolute;inset:0}
@@ -79,7 +72,7 @@
   .postcard .scene svg{width:78%;height:74%}
   .postcard .scene svg *{fill:none;stroke:rgba(255,255,255,.92);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .postcard .name{position:absolute;inset-inline-start:18px;bottom:14px;z-index:2;color:#fff;font-size:26px;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.35)}
-  .postcard .stamp{position:absolute;top:14px;inset-inline-end:14px;z-index:2;background:rgba(255,255,255,.9);color:var(--clay);font-weight:800;font-size:11px;letter-spacing:.1em;padding:5px 10px;border-radius:8px}
+  .postcard .stamp{position:absolute;top:14px;inset-inline-end:14px;z-index:2;background:rgba(255,255,255,.9);color:var(--clay);font-weight:800;font-size:11px;letter-spacing:.06em;padding:5px 10px;border-radius:8px}
   .blurb{padding:14px 16px 2px;color:#4a443d;font-size:15px}
   .weather{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:4px 16px 12px}
   .weather .wsun{width:24px;height:24px;flex:0 0 auto}
@@ -90,8 +83,6 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   .weather .wtemp{font-weight:800;color:var(--clay);font-size:14px}
   .weather .wdesc{color:var(--muted);font-size:13px}
-
-  /* activity rich card */
   .acard{display:flex;gap:13px;padding:15px 16px;border-top:1px solid var(--line)}
   .acard .ai{flex:0 0 44px;height:44px;border-radius:12px;background:var(--gold-soft);display:flex;align-items:center;justify-content:center}
   .acard .ai svg{width:26px;height:26px}
@@ -103,13 +94,10 @@
   .acard p{margin:5px 0 8px;color:#5a5247;font-size:14px}
   .acard .acts{display:flex;align-items:center;gap:10px}
   .acard a.link{display:inline-flex;align-items:center;gap:5px;color:var(--azulejo);font-weight:700;font-size:13px;text-decoration:none;border:1px solid var(--azulejo-soft);background:var(--azulejo-soft);padding:5px 11px;border-radius:8px}
-  .acard a.link:hover{filter:brightness(.97)}
   .vote{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;font-weight:800;cursor:pointer;color:var(--clay);font-family:inherit;font-size:13px;display:inline-flex;gap:5px;align-items:center;transition:transform .12s,background .2s,color .2s}
   .vote.voted{background:var(--clay);color:#fff;border-color:var(--clay)}
   .vote.bump{animation:bump .35s ease}
   @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.2)}100%{transform:scale(1)}}
-
-  /* timeline */
   .day{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
   .day:last-child{border-bottom:0}
   .daynum{flex:0 0 58px;text-align:center}
@@ -119,8 +107,6 @@
   .day .body .where{font-weight:800;font-size:16px}.day .body .where span{font-weight:700;color:var(--azulejo);font-size:13px;margin-inline-start:6px}
   .day .body p{margin:6px 0 0;color:#4a443d;font-size:14px}
   .tag{display:inline-block;background:var(--clay-soft);color:var(--clay);font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;margin-inline-start:6px}
-
-  /* tasks */
   .task{display:flex;align-items:flex-start;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line)}
   .task:last-child{border-bottom:0}
   .task input{width:22px;height:22px;accent-color:var(--green);margin-top:2px;flex:0 0 auto}
@@ -129,8 +115,6 @@
   .task a{color:var(--azulejo);font-weight:700;font-size:13px;text-decoration:none}
   .progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:4px 0 16px}
   .progress .bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--clay));width:0;transition:width .5s ease}
-
-  /* costs */
   .costrow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
   .costrow:last-of-type{border-bottom:0}
   .costrow label{flex:1;font-weight:600}.costrow .hint{display:block;font-size:12px;color:var(--muted);font-weight:400}
@@ -155,20 +139,19 @@
 <body>
 <div class="tileband"></div>
 <header class="hero"><div class="wrap">
-  <span class="badge" id="heroBadge">عرض رحلة · إجازة اليوم الوطني 2026</span>
-  <h1>عشرة أيام في إسبانيا والبرتغال<br>من المحيط الأطلسي إلى المتوسط</h1>
-  <p class="lede">خمس مدن تجمع تاريخ الأندلس، روائع غاودي، ومتاحف عالمية — برحلة مرتّبة ذكياً من الغرب للشرق، وميزانية مدروسة لكل ريال.</p>
-  <div class="hero-stats">
-    <span class="pill"><b>10</b> أيام</span>
-    <span class="pill"><b>5</b> مدن</span>
-    <span class="pill" id="heroDates">17–26 سبتمبر</span>
-    <span class="pill">~<b id="heroBudget">1450</b>€ / شخص</span>
-  </div>
+  <span class="badge" id="heroBadge"></span>
   <div class="toggle">
-    <button data-mode="late" class="active">أواخر سبتمبر · اليوم الوطني</button>
-    <button data-mode="early">بداية سبتمبر</button>
+    <button data-trip="spain" class="active">🇪🇸 إسبانيا والبرتغال</button>
+    <button data-trip="greece">🇬🇷 اليونان</button>
   </div>
   <p class="cmpnote" id="cmpnote"></p>
+  <h1 id="heroTitle"></h1>
+  <p class="lede" id="heroLede"></p>
+  <div class="hero-stats">
+    <span class="pill" id="heroDates"></span>
+    <span class="pill"><b id="heroCount">5</b> وجهات</span>
+    <span class="pill">~<b id="heroBudget">0</b>€ / شخص</span>
+  </div>
   <svg class="skyline draw" viewBox="0 0 360 96" stroke="#2E6E8E" stroke-width="2.4" id="skyline"></svg>
 </div></header>
 
@@ -183,30 +166,22 @@
 <div class="wrap">
   <section class="page active" id="ov">
     <h2 class="sec reveal">ليش هالرحلة؟</h2>
-    <div class="why">
-      <div class="c reveal"><svg class="ic" viewBox="0 0 40 40"><path d="M6 30 L20 10 L34 30 M12 30 V22 H28 V30" fill="none" stroke="#C65D3B" stroke-width="2.4" stroke-linejoin="round"/></svg><h3>تاريخ يتنفّس</h3><p>الأندلس وقرطبة وغرناطة، وروائع لشبونة وبرشلونة في رحلة واحدة.</p></div>
-      <div class="c reveal"><svg class="ic" viewBox="0 0 40 40"><path d="M8 26 h24 M10 26 a4 4 0 0 0 8 0 M22 26 a4 4 0 0 0 8 0 M12 26 l3 -12 h14 l3 12" fill="none" stroke="#C65D3B" stroke-width="2.2" stroke-linejoin="round"/></svg><h3>تنقل ذكي ورخيص</h3><p>مسار غرب←شرق بلا رجوع، قطارات وطيران اقتصادي محجوز مبكراً.</p></div>
-      <div class="c reveal"><svg class="ic" viewBox="0 0 40 40"><circle cx="20" cy="20" r="11" fill="none" stroke="#C65D3B" stroke-width="2.2"/><path d="M20 14 v6 l4 3" fill="none" stroke="#C65D3B" stroke-width="2.2" stroke-linecap="round"/></svg><h3>ميزانية واضحة</h3><p>كل تكلفة محسوبة، والتسوّق منفصل تماماً — بلا مفاجآت.</p></div>
-    </div>
+    <div class="why" id="whyBox"></div>
     <h2 class="sec reveal">المسار</h2>
     <div class="card pad reveal">
-      <div class="route"><span class="chip">لشبونة</span><span class="dot"></span><span class="chip">مدريد</span><span class="dot"></span><span class="chip">قرطبة</span><span class="dot"></span><span class="chip">غرناطة</span><span class="dot"></span><span class="chip">برشلونة</span></div>
+      <div class="route" id="routeBox"></div>
       <div class="bignum"><span class="v" id="ovBudget">0</span><span class="u">يورو تقديري للشخص · بدون التسوّق</span></div>
-      <p style="margin:0;color:#5a5247">دخول لشبونة وخروج برشلونة (تذكرة open-jaw) لتوفير الوقت والمال.</p>
+      <p style="margin:0;color:#5a5247" id="routeNote"></p>
     </div>
   </section>
-
   <section class="page" id="dest"><div id="destList"></div></section>
-
   <section class="page" id="time"><h2 class="sec reveal">الجدول اليومي</h2><div class="card reveal" id="timeline" style="padding:4px 16px"></div></section>
-
   <section class="page" id="tasks">
     <h2 class="sec reveal">مهام التحضير</h2>
     <div class="reveal"><div class="progress"><div class="bar" id="taskbar"></div></div></div>
     <div class="card pad reveal" id="taskList"></div>
-    <div class="note reveal">رتّب المهام بالأولوية: الحمراء وساغرادا والطيران الدولي أول ما تنفد وأكثر ما توفّر بالحجز المبكر.</div>
+    <div class="note reveal">رتّب بالأولوية: الحجوزات الأشهر تنفد بسرعة وتوفّر أكثر بالحجز المبكر.</div>
   </section>
-
   <section class="page" id="cost">
     <h2 class="sec reveal">عدد المسافرين</h2>
     <div class="travrow reveal"><span style="font-weight:700">كم شخص يتقاسم التكاليف؟</span><input type="number" id="travelers" min="1" value="2"></div>
@@ -228,18 +203,19 @@
 
 <script>
 "use strict";
-var KEY="spain2026_v3";
+var KEY="trip2026_v4";
 var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* landmark line-art */
 var SVG={
  "لشبونة":'<g><path d="M6 78 H94"/><path d="M40 78 V36 H60 V78"/><path d="M40 36 l0 -5 m5 5 l0 -5 m5 5 l0 -5 m5 5 l0 -5 m5 5 l0 -5"/><path d="M47 31 V18 H53 V31"/><path d="M47 18 l0 -4 m3 4 l0 -4 m3 4 l0 -4"/><path d="M44 78 V52 a6 6 0 0 1 12 0 V78"/><path d="M12 70 q5 -4 10 0 t10 0 t10 0"/></g>',
  "مدريد":'<g><path d="M10 80 H90"/><path d="M22 80 V44 H78 V80"/><path d="M30 80 V58 H40 V80 M48 80 V58 H58 V80 M66 80 V58 H72"/><path d="M22 44 L50 26 L78 44"/><path d="M44 26 a6 6 0 0 1 12 0"/><path d="M50 20 V12"/><circle cx="50" cy="10" r="2"/></g>',
  "قرطبة":'<g><path d="M8 80 H92"/><path d="M14 80 V40 M38 80 V40 M62 80 V40 M86 80 V40"/><path d="M14 40 a12 12 0 0 1 24 0 M38 40 a12 12 0 0 1 24 0 M62 40 a12 12 0 0 1 24 0"/><path d="M18 56 a8 8 0 0 1 16 0 M42 56 a8 8 0 0 1 16 0 M66 56 a8 8 0 0 1 16 0"/></g>',
  "غرناطة":'<g><path d="M4 64 L24 44 L40 58 L60 36 L82 56 L96 46"/><path d="M30 82 V52 H64 V82"/><path d="M30 52 a17 12 0 0 1 34 0"/><path d="M40 82 V64 a7 9 0 0 1 14 0 V82"/><path d="M30 52 l0 -6 m6 6 l0 -6 m52 6 l0 -6"/></g>',
- "برشلونة":'<g><path d="M10 82 H90"/><path d="M24 82 L30 30 L36 82"/><path d="M40 82 L46 20 L52 82"/><path d="M56 82 L62 28 L68 82"/><path d="M70 82 L74 40 L78 82"/><circle cx="30" cy="28" r="2"/><circle cx="46" cy="18" r="2"/><circle cx="62" cy="26" r="2"/></g>'
+ "برشلونة":'<g><path d="M10 82 H90"/><path d="M24 82 L30 30 L36 82"/><path d="M40 82 L46 20 L52 82"/><path d="M56 82 L62 28 L68 82"/><path d="M70 82 L74 40 L78 82"/><circle cx="30" cy="28" r="2"/><circle cx="46" cy="18" r="2"/><circle cx="62" cy="26" r="2"/></g>',
+ "أثينا":'<g><path d="M10 80 H90"/><path d="M20 80 V40 M32 80 V40 M44 80 V40 M56 80 V40 M68 80 V40 M80 80 V40"/><path d="M14 40 H86 M14 33 H86"/><path d="M14 33 L50 14 L86 33"/></g>',
+ "ناكسوس":'<g><path d="M6 82 H94"/><path d="M34 82 V28 H66 V82 M28 28 H72 M28 22 H72 M40 82 V40 H60 V82"/><path d="M10 76 q6 -4 12 0 t12 0"/></g>',
+ "سانتوريني":'<g><path d="M6 84 H94"/><path d="M18 84 V60 H38 V84"/><path d="M18 60 a10 9 0 0 1 20 0"/><path d="M28 51 V46 M25 48.5 H31"/><path d="M50 84 V66 H64 V84"/><path d="M50 66 a7 6 0 0 1 14 0"/><path d="M57 60 V56"/><path d="M78 84 V52"/><path d="M71 52 H85"/><path d="M78 52 L72 46 M78 52 L84 46 M78 46 L78 42"/></g>'
 };
-/* category icons */
 var ICON={
  tower:'<path d="M9 21 h6 V8 h-6 z M9 8 l3 -3 l3 3 M7 21 h10"/>',
  palace:'<path d="M4 20 h16 M5 20 V11 h14 V20 M8 20 V14 h3 v6 M13 20 V14 h3 v6 M5 11 L12 6 L19 11"/>',
@@ -250,200 +226,284 @@ var ICON={
  mosque:'<path d="M5 20 V11 a7 7 0 0 1 14 0 V20 M5 20 h14 M8 20 V15 a4 4 0 0 1 8 0 V20 M12 4 V1"/>',
  fort:'<path d="M5 20 V9 h14 V20 M5 9 l0 -2 m3 2 l0 -2 m3 2 l0 -2 m3 2 l0 -2 m3 2 l0 -2 M9 20 V14 a3 4 0 0 1 6 0 V20 M3 20 h18"/>',
  church:'<path d="M12 2 v6 M9 5 h6 M7 22 V11 l5 -3 l5 3 V22 M7 22 h10 M10 22 v-5 a2 2 0 0 1 4 0 v5"/>',
- park:'<path d="M12 21 V13 M12 13 a5 5 0 1 1 0 -10 a5 5 0 1 1 0 10 M7 21 h10"/>'
+ park:'<path d="M12 21 V13 M12 13 a5 5 0 1 1 0 -10 a5 5 0 1 1 0 10 M7 21 h10"/>',
+ temple:'<path d="M4 21 h16 M4 9 L12 4 L20 9 M6 9 V18 M10 9 V18 M14 9 V18 M18 9 V18 M5 18 H19"/>',
+ gate:'<path d="M6 21 h12 M8 21 V6 h8 V21 M6 6 h12 M10 21 V11 h4 V21"/>'
 };
 
-var DEST=[
- {city:"لشبونة",stamp:"يوم 1–3",sky:["#3C7E9E","#7FB6CE"],photo:"Torre_de_Belém_April_2009-4a.jpg",
-  blurb:"عاصمة على سبع تلال، ترام أصفر يتسلّق الأزقة، وموسيقى الفادو مساءً. بوابة المستكشفين البرتغاليين وواحدة من أرخص عواصم أوروبا الغربية.",
-  weather:{late:{hi:26,lo:17,d:"معتدل ومشمس، مطر نادر"},early:{hi:28,lo:18,d:"دافئ ومشمس"}},
-  acts:[
-   {ic:"tower",nm:"برج بيليم",cost:"≈ €8",d:"حصن مانويلي على نهر تاجة ورمز عصر الاكتشافات — أيقونة لشبونة.",link:"https://www.patrimoniocultural.gov.pt"},
-   {ic:"palace",nm:"قصر سينترا (بينا)",cost:"≈ €14 +€5 قطار",d:"قصر خرافي بألوان زاهية وسط غابة جبلية — رحلة يوم سهلة بالقطار.",link:"https://www.parquesdesintra.pt"},
-   {ic:"tram",nm:"ترام 28",cost:"≈ €3",d:"خط الترام التاريخي يمرّ بأجمل أحياء ألفاما وغرايسا.",link:"https://www.carris.pt"},
-   {ic:"camera",nm:"ألفاما والميرادورات",cost:"مجاني",d:"أزقة قديمة وإطلالات مجانية على المدينة والنهر.",link:""},
-   {ic:"food",nm:"باستيل دي بيليم",cost:"≈ €1.5",d:"أشهر حلوى برتغالية من مصدرها الأصلي منذ 1837.",link:""}
-  ]},
- {city:"مدريد",stamp:"يوم 4–5",sky:["#C28A2E","#E6BE63"],photo:"Palacio_de_Oriente_(Madrid)_06.jpg",
-  blurb:"قلب إسبانيا النابض: متاحف عالمية، ساحات أنيقة، وحياة مسائية لا تنام — وكثير من متاحفها مجاني في ساعات المساء.",
-  weather:{late:{hi:27,lo:14,d:"نهار دافئ وليل بارد، جاف"},early:{hi:31,lo:17,d:"حارّ نهاراً، جاف"}},
-  acts:[
-   {ic:"palace",nm:"القصر الملكي",cost:"≈ €14",d:"أكبر قصر ملكي وظيفي في أوروبا الغربية بأبهة لا تُفوّت.",link:"https://www.patrimonionacional.es"},
-   {ic:"museum",nm:"متحف برادو",cost:"مجاني 6–8م",d:"من أعظم متاحف الفن في العالم — فيلاسكيز وغويا. مجاني مساءً.",link:"https://www.museodelprado.es"},
-   {ic:"museum",nm:"ريينا صوفيا (غرنيكا)",cost:"مجاني 7–9م",d:"لوحة بيكاسو الأشهر والفن الحديث. مجاني مساءً.",link:"https://www.museoreinasofia.es"},
-   {ic:"camera",nm:"بلازا مايور والحي القديم",cost:"مجاني",d:"الساحة التاريخية ومركز الحياة في مدريد.",link:""},
-   {ic:"food",nm:"تاباس في لا لاتينا",cost:"≈ €15–25",d:"جولة تذوّق التاباس الإسبانية في أعرق أحياء المدينة.",link:""}
-  ]},
- {city:"قرطبة",stamp:"يوم 6",sky:["#B24A2E","#DA7E54"],photo:"Mezquita_de_Córdoba_(2).jpg",
-  blurb:"جوهرة الأندلس: مدينة كانت يوماً من أكبر مدن أوروبا، وفيها أعجوبة معمارية لا مثيل لها — بحر أقواس المسجد-الكاتدرائية.",
-  weather:{late:{hi:30,lo:15,d:"حارّ نهاراً — خذ ماء وقبعة"},early:{hi:34,lo:18,d:"حارّ جداً — تجنّب منتصف النهار"}},
-  acts:[
-   {ic:"mosque",nm:"المسجد-الكاتدرائية",cost:"≈ €13",d:"أقواس حمراء وبيضاء تمتد كالبحر — من أروع المعالم في العالم.",link:"https://mezquita-catedraldecordoba.es"},
-   {ic:"camera",nm:"الحي اليهودي (خوديريا)",cost:"مجاني",d:"أزقة بيضاء وأفنية مزهرة وأجواء أندلسية أصيلة.",link:""},
-   {ic:"camera",nm:"الجسر الروماني",cost:"مجاني",d:"جسر تاريخي على الوادي الكبير بإطلالة بانورامية.",link:""}
-  ]},
- {city:"غرناطة",stamp:"يوم 7",sky:["#8E5481","#C187AC"],photo:"Alhambra_evening_panorama_Mirador_San_Nicolas_sRGB.jpg",
-  blurb:"آخر معاقل الأندلس وأجملها: قصر الحمراء يطلّ من تلّة، وحي البيازين العربي يقابله بغروبٍ لا يُنسى.",
-  weather:{late:{hi:28,lo:13,d:"دافئ نهاراً، بارد ليلاً (ارتفاع)"},early:{hi:32,lo:16,d:"حارّ نهاراً، معتدل ليلاً"}},
-  acts:[
-   {ic:"fort",nm:"قصر الحمراء",cost:"≈ €18",d:"تحفة العمارة الإسلامية — قصور النصريين وحدائق جنة العريف. احجز مبكراً جداً.",link:"https://tickets.alhambra-patronato.es"},
-   {ic:"camera",nm:"حي البيازين",cost:"مجاني",d:"الحي العربي القديم بأزقّته ومنازله البيضاء (تراث عالمي).",link:""},
-   {ic:"camera",nm:"ميرادور سان نيكولاس",cost:"مجاني",d:"أشهر إطلالة غروب على الحمراء وجبال سييرا نيفادا.",link:""},
-   {ic:"food",nm:"شاي ومغرب بالبيازين",cost:"≈ €5–10",d:"مقاهي الشاي المغربية في شارع كالديريريا نويفا.",link:""}
-  ]},
- {city:"برشلونة",stamp:"يوم 8–10",sky:["#3E7C63","#6FB191"],photo:"Sagrada_Familia_01.jpg",
-  blurb:"مدينة غاودي والبحر: عمارة سريالية، أحياء نابضة، وشواطئ متوسطية — ختام مثالي للرحلة.",
-  weather:{late:{hi:26,lo:18,d:"دافئ ورطب، البحر ~23°"},early:{hi:28,lo:21,d:"حارّ ورطب، البحر ~24°"}},
-  acts:[
-   {ic:"church",nm:"ساغرادا فاميليا",cost:"≈ €26",d:"تحفة غاودي غير المكتملة وأشهر كنيسة في العالم. احجز مسبقاً.",link:"https://sagradafamilia.org"},
-   {ic:"park",nm:"بارك غويل",cost:"≈ €10",d:"حديقة غاودي بالفسيفساء الملوّنة وإطلالة على المدينة.",link:"https://parkguell.barcelona"},
-   {ic:"camera",nm:"الحي القوطي ولا رامبلا",cost:"مجاني",d:"قلب برشلونة التاريخي وشارعها الأشهر.",link:""},
-   {ic:"camera",nm:"شاطئ برشلونيتا",cost:"مجاني",d:"استرخاء على البحر المتوسط بعد أيام المشي.",link:""}
-  ]}
-];
-
-var TASKS=[
- {id:"alhambra",t:"حجز قصر الحمراء",d:"يُباع قبل 3 أشهر بالضبط — التذكرة باسمك ومطابقة للجواز",link:"https://tickets.alhambra-patronato.es"},
- {id:"sagrada",t:"حجز ساغرادا فاميليا",d:"احجز مسبقاً لتفادي الطوابير",link:"https://sagradafamilia.org"},
- {id:"intl",t:"طيران دولي open-jaw",d:"دخول لشبونة + خروج برشلونة",link:"https://www.skyscanner.net"},
- {id:"lismad",t:"طيران لشبونة ← مدريد",d:"Ryanair — أرخص بالحجز المبكر",link:"https://www.ryanair.com"},
- {id:"madcor",t:"قطار مدريد ← قرطبة",d:"Ouigo / Iryo / Renfe — يبدأ من ~€9",link:"https://www.ouigo.com"},
- {id:"corgra",t:"باص قرطبة ← غرناطة",d:"ALSA ~€15",link:"https://www.alsa.com"},
- {id:"grabcn",t:"طيران غرناطة ← برشلونة",d:"Vueling / Ryanair",link:"https://www.vueling.com"},
- {id:"stays",t:"حجز 5 شقق (بمطبخ)",d:"قريبة من المترو لتوفير المواصلات",link:"https://www.airbnb.com"},
- {id:"visa",t:"تأشيرة شنغن والجوازات",d:"تأكد صلاحية الجواز 6 أشهر",link:""},
- {id:"transit",t:"بطاقات مواصلات المدن",d:"بطاقات يومية بدل التكاسي",link:""}
-];
-
-var DEFAULTS={
- votes:{}, tasksDone:{}, mode:"late",
- costs:{"طيران دولي":600,"تنقل بين المدن":150,"سكن (9 ليالٍ)":270,"أكل":275,"تذاكر ومواصلات داخلية":150},
- shop:{"مدريد":0,"برشلونة":0}, travelers:2, rate:4.05
+var TRIPS={
+ spain:{
+  badge:"عرض رحلة · إسبانيا والبرتغال · اليوم الوطني 2026",
+  dates:"17–26 سبتمبر", start:17,
+  title:"عشرة أيام في إسبانيا والبرتغال<br>من المحيط الأطلسي إلى المتوسط",
+  lede:"خمس مدن تجمع تاريخ الأندلس، روائع غاودي، ومتاحف عالمية — برحلة مرتّبة ذكياً من الغرب للشرق، وميزانية مدروسة لكل ريال.",
+  note:"إسبانيا والبرتغال: تاريخ وثقافة وجوّ معتدل أواخر سبتمبر، ومسار غرب←شرق بلا رجوع.",
+  routeNote:"دخول لشبونة وخروج برشلونة (تذكرة open-jaw) لتوفير الوقت والمال.",
+  why:[{t:"تاريخ يتنفّس",d:"الأندلس وقرطبة وغرناطة، وروائع لشبونة وبرشلونة في رحلة واحدة."},
+       {t:"تنقل ذكي ورخيص",d:"مسار غرب←شرق بلا رجوع، قطارات وطيران اقتصادي محجوز مبكراً."},
+       {t:"ميزانية واضحة",d:"كل تكلفة محسوبة، والتسوّق منفصل تماماً — بلا مفاجآت."}],
+  dest:[
+   {city:"لشبونة",stamp:"يوم 1–3",sky:["#3C7E9E","#7FB6CE"],photo:"Torre_de_Belém_April_2009-4a.jpg",
+    blurb:"عاصمة على سبع تلال، ترام أصفر يتسلّق الأزقة، وموسيقى الفادو مساءً. بوابة المستكشفين البرتغاليين وواحدة من أرخص عواصم أوروبا الغربية.",
+    weather:{hi:26,lo:17,d:"معتدل ومشمس، مطر نادر"},
+    acts:[
+     {ic:"tower",nm:"برج بيليم",cost:"≈ €8",d:"حصن مانويلي على نهر تاجة ورمز عصر الاكتشافات — أيقونة لشبونة.",link:"https://www.patrimoniocultural.gov.pt"},
+     {ic:"palace",nm:"قصر سينترا (بينا)",cost:"≈ €14 +€5 قطار",d:"قصر خرافي بألوان زاهية وسط غابة جبلية — رحلة يوم سهلة بالقطار.",link:"https://www.parquesdesintra.pt"},
+     {ic:"tram",nm:"ترام 28",cost:"≈ €3",d:"خط الترام التاريخي يمرّ بأجمل أحياء ألفاما وغرايسا.",link:"https://www.carris.pt"},
+     {ic:"camera",nm:"ألفاما والميرادورات",cost:"مجاني",d:"أزقة قديمة وإطلالات مجانية على المدينة والنهر.",link:""},
+     {ic:"food",nm:"باستيل دي بيليم",cost:"≈ €1.5",d:"أشهر حلوى برتغالية من مصدرها الأصلي منذ 1837.",link:""}
+    ]},
+   {city:"مدريد",stamp:"يوم 4–5",sky:["#C28A2E","#E6BE63"],photo:"Palacio_de_Oriente_(Madrid)_06.jpg",
+    blurb:"قلب إسبانيا النابض: متاحف عالمية، ساحات أنيقة، وحياة مسائية لا تنام — وكثير من متاحفها مجاني في ساعات المساء.",
+    weather:{hi:27,lo:14,d:"نهار دافئ وليل بارد، جاف"},
+    acts:[
+     {ic:"palace",nm:"القصر الملكي",cost:"≈ €14",d:"أكبر قصر ملكي وظيفي في أوروبا الغربية بأبهة لا تُفوّت.",link:"https://www.patrimonionacional.es"},
+     {ic:"museum",nm:"متحف برادو",cost:"مجاني 6–8م",d:"من أعظم متاحف الفن في العالم — فيلاسكيز وغويا. مجاني مساءً.",link:"https://www.museodelprado.es"},
+     {ic:"museum",nm:"ريينا صوفيا (غرنيكا)",cost:"مجاني 7–9م",d:"لوحة بيكاسو الأشهر والفن الحديث. مجاني مساءً.",link:"https://www.museoreinasofia.es"},
+     {ic:"camera",nm:"بلازا مايور والحي القديم",cost:"مجاني",d:"الساحة التاريخية ومركز الحياة في مدريد.",link:""},
+     {ic:"food",nm:"تاباس في لا لاتينا",cost:"≈ €15–25",d:"جولة تذوّق التاباس الإسبانية في أعرق أحياء المدينة.",link:""}
+    ]},
+   {city:"قرطبة",stamp:"يوم 6",sky:["#B24A2E","#DA7E54"],photo:"Mezquita_de_Córdoba_(2).jpg",
+    blurb:"جوهرة الأندلس: مدينة كانت يوماً من أكبر مدن أوروبا، وفيها أعجوبة معمارية لا مثيل لها — بحر أقواس المسجد-الكاتدرائية.",
+    weather:{hi:30,lo:15,d:"حارّ نهاراً — خذ ماء وقبعة"},
+    acts:[
+     {ic:"mosque",nm:"المسجد-الكاتدرائية",cost:"≈ €13",d:"أقواس حمراء وبيضاء تمتد كالبحر — من أروع المعالم في العالم.",link:"https://mezquita-catedraldecordoba.es"},
+     {ic:"camera",nm:"الحي اليهودي (خوديريا)",cost:"مجاني",d:"أزقة بيضاء وأفنية مزهرة وأجواء أندلسية أصيلة.",link:""},
+     {ic:"camera",nm:"الجسر الروماني",cost:"مجاني",d:"جسر تاريخي على الوادي الكبير بإطلالة بانورامية.",link:""}
+    ]},
+   {city:"غرناطة",stamp:"يوم 7",sky:["#8E5481","#C187AC"],photo:"Alhambra_evening_panorama_Mirador_San_Nicolas_sRGB.jpg",
+    blurb:"آخر معاقل الأندلس وأجملها: قصر الحمراء يطلّ من تلّة، وحي البيازين العربي يقابله بغروبٍ لا يُنسى.",
+    weather:{hi:28,lo:13,d:"دافئ نهاراً، بارد ليلاً (ارتفاع)"},
+    acts:[
+     {ic:"fort",nm:"قصر الحمراء",cost:"≈ €18",d:"تحفة العمارة الإسلامية — قصور النصريين وحدائق جنة العريف. احجز مبكراً جداً.",link:"https://tickets.alhambra-patronato.es"},
+     {ic:"camera",nm:"حي البيازين",cost:"مجاني",d:"الحي العربي القديم بأزقّته ومنازله البيضاء (تراث عالمي).",link:""},
+     {ic:"camera",nm:"ميرادور سان نيكولاس",cost:"مجاني",d:"أشهر إطلالة غروب على الحمراء وجبال سييرا نيفادا.",link:""},
+     {ic:"food",nm:"شاي ومغرب بالبيازين",cost:"≈ €5–10",d:"مقاهي الشاي المغربية في شارع كالديريريا نويفا.",link:""}
+    ]},
+   {city:"برشلونة",stamp:"يوم 8–10",sky:["#3E7C63","#6FB191"],photo:"Sagrada_Familia_01.jpg",
+    blurb:"مدينة غاودي والبحر: عمارة سريالية، أحياء نابضة، وشواطئ متوسطية — ختام مثالي للرحلة.",
+    weather:{hi:26,lo:18,d:"دافئ ورطب، البحر ~23°"},
+    acts:[
+     {ic:"church",nm:"ساغرادا فاميليا",cost:"≈ €26",d:"تحفة غاودي غير المكتملة وأشهر كنيسة في العالم. احجز مسبقاً.",link:"https://sagradafamilia.org"},
+     {ic:"park",nm:"بارك غويل",cost:"≈ €10",d:"حديقة غاودي بالفسيفساء الملوّنة وإطلالة على المدينة.",link:"https://parkguell.barcelona"},
+     {ic:"camera",nm:"الحي القوطي ولا رامبلا",cost:"مجاني",d:"قلب برشلونة التاريخي وشارعها الأشهر.",link:""},
+     {ic:"camera",nm:"شاطئ برشلونيتا",cost:"مجاني",d:"استرخاء على البحر المتوسط بعد أيام المشي.",link:""}
+    ]}
+  ],
+  days:[
+   {m:"خميس",w:"الوصول لشبونة",c:"لشبونة",ico:"لشبونة",p:"طيران من الرياض بترانزيت واحد. راحة ومشي حر بالباكسا وألفاما.",t:"مجاني"},
+   {m:"جمعة",w:"لشبونة",c:"لشبونة",ico:"لشبونة",p:"جولة مشي حرة، ترام 28، الميرادورات والإطلالات.",t:"اقتصادي"},
+   {m:"سبت",w:"لشبونة / سينترا",c:"رحلة يوم",ico:"لشبونة",p:"قطار محلي لسينترا (~€5)، قصر بينا والحدائق.",t:""},
+   {m:"أحد",w:"لشبونة ← مدريد",c:"طيران",ico:"مدريد",p:"رحلة Ryanair صباحية. العصر: بلازا مايور وغران فيا.",t:"~€30–50"},
+   {m:"إثنين",w:"مدريد",c:"مدريد",ico:"مدريد",p:"برادو مجاني 6–8م، ريينا صوفيا مجاني 7–9م، القصر الملكي.",t:"مجاني مساءً"},
+   {m:"ثلاثاء",w:"مدريد ← قرطبة ← غرناطة",c:"قطار + باص",ico:"قرطبة",p:"قطار سريع لقرطبة، جولة المسجد-الكاتدرائية، ثم باص ALSA لغرناطة.",t:""},
+   {m:"أربعاء",w:"غرناطة",c:"غرناطة",ico:"غرناطة",p:"قصر الحمراء صباحاً، ثم البيازين وغروب ميرادور سان نيكولاس.",t:""},
+   {m:"خميس",w:"غرناطة ← برشلونة",c:"طيران",ico:"برشلونة",p:"رحلة Vueling/Ryanair. العصر: الحي القوطي ولا رامبلا.",t:"~€30–60"},
+   {m:"جمعة",w:"برشلونة",c:"برشلونة",ico:"برشلونة",p:"ساغرادا فاميليا، بارك غويل، حي غراسيا، الشاطئ.",t:""},
+   {m:"سبت",w:"برشلونة ← الرياض",c:"المغادرة",ico:"برشلونة",p:"صباح حر / تسوّق، ثم المطار.",t:""}
+  ],
+  tasks:[
+   {id:"es_alhambra",t:"حجز قصر الحمراء",d:"يُباع قبل 3 أشهر بالضبط — التذكرة باسمك ومطابقة للجواز",link:"https://tickets.alhambra-patronato.es"},
+   {id:"es_sagrada",t:"حجز ساغرادا فاميليا",d:"احجز مسبقاً لتفادي الطوابير",link:"https://sagradafamilia.org"},
+   {id:"es_intl",t:"طيران دولي open-jaw",d:"دخول لشبونة + خروج برشلونة",link:"https://www.skyscanner.net"},
+   {id:"es_lismad",t:"طيران لشبونة ← مدريد",d:"Ryanair — أرخص بالحجز المبكر",link:"https://www.ryanair.com"},
+   {id:"es_madcor",t:"قطار مدريد ← قرطبة",d:"Ouigo / Iryo / Renfe — من ~€9",link:"https://www.ouigo.com"},
+   {id:"es_corgra",t:"باص قرطبة ← غرناطة",d:"ALSA ~€15",link:"https://www.alsa.com"},
+   {id:"es_grabcn",t:"طيران غرناطة ← برشلونة",d:"Vueling / Ryanair",link:"https://www.vueling.com"},
+   {id:"es_stays",t:"حجز 5 شقق (بمطبخ)",d:"قريبة من المترو",link:"https://www.airbnb.com"},
+   {id:"es_visa",t:"تأشيرة شنغن والجوازات",d:"صلاحية الجواز 6 أشهر",link:""}
+  ],
+  costs:{"طيران دولي":600,"تنقل بين المدن":150,"سكن (9 ليالٍ)":270,"أكل":275,"تذاكر ومواصلات داخلية":150},
+  shop:{"مدريد":0,"برشلونة":0}
+ },
+ greece:{
+  badge:"عرض رحلة · اليونان · اليوم الوطني 2026",
+  dates:"17–26 سبتمبر", start:17,
+  title:"عشرة أيام في اليونان<br>أثينا وجزر بحر إيجة",
+  lede:"مهد الحضارة، أكروبوليس شامخ، وقرى بيضاء على حافة بركان — وبحر دافئ وشمس مثالية في سبتمبر للسباحة والاسترخاء.",
+  note:"اليونان: شمس وبحر دافئ في سبتمبر، أساطير وآثار، وجزر بيضاء أيقونية.",
+  routeNote:"أثينا قاعدة البداية والنهاية، والتنقل بين الجزر بالعبّارات وطيران داخلي قصير.",
+  why:[{t:"أساطير وآثار",d:"الأكروبوليس وأثينا، وأكروتيري وبورتارا في الجزر."},
+       {t:"شمس وبحر",d:"جوّ مثالي في سبتمبر وبحر دافئ ~24° يصلح للسباحة."},
+       {t:"ميزانية واضحة",d:"عبّارات وطيران داخلي مدروس، والتسوّق منفصل."}],
+  dest:[
+   {city:"أثينا",stamp:"يوم 1–3",sky:["#2C6E9E","#74A9CC"],photo:"The_Parthenon_in_Athens.jpg",
+    blurb:"مهد الحضارة الغربية: الأكروبوليس يتوّج المدينة، وأحياء بلاكا النابضة تحته — تاريخ يمتد آلاف السنين تحت شمس دائمة.",
+    weather:{hi:29,lo:19,d:"حارّ ومشمس، جاف"},
+    acts:[
+     {ic:"temple",nm:"الأكروبوليس والبارثينون",cost:"≈ €20",d:"أشهر معلم أثري في العالم يطل على المدينة كلها.",link:"https://www.theacropolismuseum.gr"},
+     {ic:"museum",nm:"متحف الأكروبوليس",cost:"≈ €15",d:"تحف الأكروبوليس الأصلية بعرض حديث مبهر.",link:"https://www.theacropolismuseum.gr"},
+     {ic:"temple",nm:"معبد بوسيدون (كيب سونيون)",cost:"≈ €10",d:"معبد على جرف مطل على البحر — أحد أجمل أماكن الغروب.",link:""},
+     {ic:"camera",nm:"حي بلاكا ومونستيراكي",cost:"مجاني",d:"أقدم أحياء أثينا بأزقّته ومطاعمه وأسواقه.",link:""},
+     {ic:"food",nm:"سوفلاكي وميزه يوناني",cost:"≈ €8–15",d:"أكل شارع لذيذ ورخيص في كل زاوية.",link:""}
+    ]},
+   {city:"ناكسوس",stamp:"يوم 4–5",sky:["#1F8FA8","#6FC3D2"],photo:"Portara,_Naxos,_Greece.jpg",
+    blurb:"أكبر جزر السيكلاديس وأكثرها أصالة: شواطئ ذهبية طويلة، قرى جبلية رخامية، وبوابة بورتارا تحرس الميناء منذ 2500 سنة.",
+    weather:{hi:27,lo:21,d:"مشمس مع نسيم، البحر ~24°"},
+    acts:[
+     {ic:"gate",nm:"بوابة بورتارا",cost:"مجاني",d:"بوابة معبد أبولو الرخامية العملاقة — غروب لا يُنسى.",link:""},
+     {ic:"camera",nm:"شواطئ أغيوس بروكوبيوس وبلاكا",cost:"مجاني",d:"رمال ذهبية ومياه فيروزية هادئة.",link:""},
+     {ic:"camera",nm:"قرى الداخل (حالكي وأبيرانثوس)",cost:"مجاني",d:"قرى جبلية بأزقة رخامية وأبراج بندقية.",link:""},
+     {ic:"food",nm:"أجبان ناكسوس والسيترون",cost:"≈ €5–12",d:"الجزيرة مشهورة بأجبانها ومشروب السيترون المحلي.",link:""}
+    ]},
+   {city:"سانتوريني",stamp:"يوم 6–8",sky:["#3266A8","#7CA8D8"],photo:"Santorini_Oia.jpg",
+    blurb:"أيقونة بحر إيجة: قرى بيضاء معلّقة على حافة بركان، قباب زرقاء، وأشهر غروب في العالم من قرية أويا.",
+    weather:{hi:27,lo:21,d:"مشمس وجاف، البحر دافئ ~24°"},
+    acts:[
+     {ic:"camera",nm:"غروب أويا",cost:"مجاني",d:"أشهر غروب في العالم فوق الكالديرا — تعال مبكراً.",link:""},
+     {ic:"church",nm:"فيرا والكالديرا",cost:"مجاني",d:"العاصمة المعلّقة على الجرف بإطلالة على البركان.",link:""},
+     {ic:"temple",nm:"أكروتيري الأثرية",cost:"≈ €12",d:"مدينة مينوية محفوظة تحت الرماد — بومبي اليونان.",link:"https://www.culture.gov.gr"},
+     {ic:"camera",nm:"الشاطئ الأحمر والأسود",cost:"مجاني",d:"شواطئ بركانية فريدة بألوان غريبة.",link:""},
+     {ic:"food",nm:"جولة نبيذ سانتوريني",cost:"≈ €25–40",d:"كروم بركانية ونبيذ أسيرتيكو الفريد.",link:""}
+    ]}
+  ],
+  days:[
+   {m:"خميس",w:"الوصول أثينا",c:"أثينا",ico:"أثينا",p:"طيران من الرياض. راحة ومشي مسائي في حي بلاكا.",t:"مجاني"},
+   {m:"جمعة",w:"أثينا",c:"أثينا",ico:"أثينا",p:"الأكروبوليس والبارثينون ومتحف الأكروبوليس، ثم بلاكا.",t:""},
+   {m:"سبت",w:"أثينا / كيب سونيون",c:"رحلة يوم",ico:"أثينا",p:"الأغورا القديمة، ثم معبد بوسيدون لغروب كيب سونيون.",t:""},
+   {m:"أحد",w:"أثينا ← ناكسوس",c:"عبّارة",ico:"ناكسوس",p:"عبّارة من بيرايوس (~3.5–5 ساعات). بورتارا وقت الغروب.",t:"~€40"},
+   {m:"إثنين",w:"ناكسوس",c:"ناكسوس",ico:"ناكسوس",p:"شواطئ أغيوس بروكوبيوس وقرى الداخل الرخامية.",t:""},
+   {m:"ثلاثاء",w:"ناكسوس ← سانتوريني",c:"عبّارة",ico:"سانتوريني",p:"عبّارة سريعة (~2 ساعة). فيرا والكالديرا.",t:"~€35"},
+   {m:"أربعاء",w:"سانتوريني",c:"سانتوريني",ico:"سانتوريني",p:"غروب أويا الشهير وجولة القرى البيضاء.",t:""},
+   {m:"خميس",w:"سانتوريني",c:"سانتوريني",ico:"سانتوريني",p:"أكروتيري الأثرية، الشاطئ الأحمر، أو جولة نبيذ.",t:""},
+   {m:"جمعة",w:"سانتوريني ← أثينا",c:"طيران داخلي",ico:"أثينا",p:"رحلة قصيرة (~45 دقيقة). آخر مساء في أثينا.",t:"~€60"},
+   {m:"سبت",w:"أثينا ← الرياض",c:"المغادرة",ico:"أثينا",p:"صباح حر / تسوّق، ثم المطار.",t:""}
+  ],
+  tasks:[
+   {id:"gr_acro",t:"حجز تذاكر الأكروبوليس",d:"احجز فترة زمنية مسبقاً (مزدحم)",link:"https://etickets.tap.gr"},
+   {id:"gr_ferry",t:"حجز العبّارات",d:"بيرايوس←ناكسوس←سانتوريني — احجز مبكراً بالموسم",link:"https://www.ferryhopper.com"},
+   {id:"gr_flight",t:"طيران سانتوريني ← أثينا",d:"Aegean / Sky Express",link:"https://en.aegeanair.com"},
+   {id:"gr_intl",t:"طيران دولي الرياض ← أثينا",d:"ابحث عن مباشر أو ترانزيت قصير",link:"https://www.skyscanner.net"},
+   {id:"gr_akro",t:"تذاكر أكروتيري الأثرية",d:"موقع سانتوريني المينوي",link:""},
+   {id:"gr_stays",t:"حجز الإقامات",d:"سانتوريني تغلى بدري — احجز أول",link:"https://www.airbnb.com"},
+   {id:"gr_visa",t:"تأشيرة شنغن والجوازات",d:"صلاحية الجواز 6 أشهر",link:""}
+  ],
+  costs:{"طيران دولي":450,"تنقل داخلي (عبّارات + طيران)":180,"سكن (9 ليالٍ)":320,"أكل":250,"تذاكر ومواصلات داخلية":130},
+  shop:{"أثينا":0,"سانتوريني":0}
+ }
 };
-var MODES={
- late:{badge:"عرض رحلة · إجازة اليوم الوطني 2026", dates:"17–26 سبتمبر", start:17,
-   note:"الأنسب: أبرد، أقل زحمة وأرخص — ويوافق إجازة اليوم الوطني (23 سبتمبر)."},
- early:{badge:"عرض رحلة · بداية سبتمبر 2026", dates:"3–12 سبتمبر", start:3,
-   note:"بديل: أحرّ (خصوصاً الأندلس) وأزحم وأغلى — ولا يوافق اليوم الوطني."}
+
+var costHints={
+ "طيران دولي":"الأكبر — احجز أبكر ينزل أكثر",
+ "تنقل بين المدن":"طيران داخلي + قطار + باص",
+ "تنقل داخلي (عبّارات + طيران)":"عبّارات الجزر + طيران داخلي قصير",
+ "سكن (9 ليالٍ)":"نصيبك من إقامة مشتركة",
+ "أكل":"أسواق + غداء محلي اقتصادي",
+ "تذاكر ومواصلات داخلية":"المعالم + مواصلات المدن"
 };
-var costHints={"طيران دولي":"الأكبر — احجز أبكر ينزل أكثر","تنقل بين المدن":"طيران داخلي + قطار + باص","سكن (9 ليالٍ)":"نصيبك من شقة مشتركة","أكل":"طبخ بالشقة + غداء menú del día","تذاكر ومواصلات داخلية":"الحمراء + ساغرادا + مترو"};
+
+var DEFAULTS={trip:"spain", votes:{}, tasksDone:{}, travelers:2, rate:4.05,
+ costs:{spain:null, greece:null}, shop:{spain:null, greece:null}};
 
 var S;
 function load(){try{var r=localStorage.getItem(KEY);S=r?JSON.parse(r):JSON.parse(JSON.stringify(DEFAULTS));}catch(e){S=JSON.parse(JSON.stringify(DEFAULTS));}
- for(var k in DEFAULTS){if(!(k in S))S[k]=JSON.parse(JSON.stringify(DEFAULTS[k]));}}
+ for(var k in DEFAULTS){if(!(k in S))S[k]=JSON.parse(JSON.stringify(DEFAULTS[k]));}
+ ["spain","greece"].forEach(function(tp){
+   if(!S.costs[tp])S.costs[tp]=JSON.parse(JSON.stringify(TRIPS[tp].costs));
+   if(!S.shop[tp])S.shop[tp]=JSON.parse(JSON.stringify(TRIPS[tp].shop));
+ });}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function T(){return TRIPS[S.trip]||TRIPS.spain;}
 
 function countUp(el,to,dur){if(reduce){el.textContent=to.toLocaleString("en-US");return;}var s=performance.now();(function st(t){var p=Math.min(1,(t-s)/dur);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString("en-US");if(p<1)requestAnimationFrame(st);})(performance.now());}
 function animateIn(page){var els=page.querySelectorAll(".reveal");els.forEach(function(e){e.classList.remove("in");});
- if(reduce){els.forEach(function(e){e.classList.add("in");});}else{els.forEach(function(e,i){setTimeout(function(){e.classList.add("in");},50+i*50);});}
- page.querySelectorAll("[data-count]").forEach(function(e){countUp(e,parseInt(e.dataset.count),900);});}
+ if(reduce){els.forEach(function(e){e.classList.add("in");});}else{els.forEach(function(e,i){setTimeout(function(){e.classList.add("in");},50+i*50);});}}
 
-function buildSkyline(){var sky=document.getElementById("skyline");var o=["لشبونة","مدريد","قرطبة","غرناطة","برشلونة"],h="",x=0;
- o.forEach(function(c){h+='<g transform="translate('+x+',6) scale(0.62)">'+SVG[c]+'</g>';x+=72;});sky.innerHTML=h;}
+function buildSkyline(){var sky=document.getElementById("skyline");var cities=T().dest.map(function(d){return d.city;});
+ var n=cities.length,step=360/n,h="";
+ cities.forEach(function(c,i){var x=i*step+(step-62)/2;h+='<g transform="translate('+x.toFixed(0)+',6) scale(0.62)">'+SVG[c]+'</g>';});
+ sky.innerHTML=h;}
 
 function photoURL(f){return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width=1000";}
 
-function renderDest(){
- var box=document.getElementById("destList");box.innerHTML="";
- DEST.forEach(function(D){
-  var sec=document.createElement("div");sec.className="dest reveal";
-  var W=D.weather[S.mode]||D.weather.late;
-  var stamp=D.stamp+(D.city==="غرناطة"&&S.mode==="late"?" · اليوم الوطني":"");
-  var html='<div class="postcard">'+
-    '<div class="sky" style="background:linear-gradient(165deg,'+D.sky[0]+','+D.sky[1]+')"></div>'+
-    '<div class="sun"></div>'+
-    '<div class="scene"><svg viewBox="0 0 100 90">'+SVG[D.city]+'</svg></div>'+
-    '<img class="photo" loading="lazy" src="'+photoURL(D.photo)+'" alt="'+D.city+'" onerror="this.style.display=\'none\'">'+
-    '<div class="stamp">'+stamp+'</div><div class="name">'+D.city+'</div></div>'+
-    '<div class="card" style="margin-top:-10px;position:relative;z-index:2">'+
-    '<div class="blurb">'+D.blurb+'</div>'+
-    '<div class="weather"><span class="wsun"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><g class="rays"><line x1="12" y1="1" x2="12" y2="3.5"/><line x1="12" y1="20.5" x2="12" y2="23"/><line x1="1" y1="12" x2="3.5" y2="12"/><line x1="20.5" y1="12" x2="23" y2="12"/><line x1="4" y1="4" x2="5.8" y2="5.8"/><line x1="18.2" y1="18.2" x2="20" y2="20"/><line x1="4" y1="20" x2="5.8" y2="18.2"/><line x1="18.2" y1="5.8" x2="20" y2="4"/></g></svg></span>'+
-    '<span class="wtemp">نهاراً ~'+W.hi+'° · ليلاً ~'+W.lo+'°</span>'+
-    '<span class="wdesc">'+W.d+'</span></div>';
-  D.acts.forEach(function(a){
-   var key=D.city+"::"+a.nm;var v=S.votes[key]||0;var voted=!!S.votes["_me_"+key];
+function renderWhy(){var box=document.getElementById("whyBox");var ics=[ICON.temple,ICON.tram,'<path d="M20 20 a11 11 0 1 0 -.01 0 M20 14 v6 l4 3"/>'];
+ box.innerHTML="";T().why.forEach(function(w,i){var c=document.createElement("div");c.className="c reveal";
+  c.innerHTML='<svg class="ic" viewBox="0 0 24 24" style="width:40px;height:40px">'+ics[i]+'</svg><h3>'+w.t+'</h3><p>'+w.d+'</p>';box.appendChild(c);});}
+
+function renderRoute(){var box=document.getElementById("routeBox");box.innerHTML="";
+ T().dest.forEach(function(d,i){if(i)box.insertAdjacentHTML("beforeend",'<span class="dot"></span>');
+  box.insertAdjacentHTML("beforeend",'<span class="chip">'+d.city+'</span>');});
+ document.getElementById("routeNote").textContent=T().routeNote;}
+
+function renderDest(){var box=document.getElementById("destList");box.innerHTML="";
+ T().dest.forEach(function(D){var sec=document.createElement("div");sec.className="dest reveal";
+  var W=D.weather;var stamp=D.stamp+(D.city==="غرناطة"||D.city==="سانتوريني"?" · يشمل اليوم الوطني":"");
+  var html='<div class="postcard"><div class="sky" style="background:linear-gradient(165deg,'+D.sky[0]+','+D.sky[1]+')"></div>'+
+   '<div class="sun"></div><div class="scene"><svg viewBox="0 0 100 90">'+SVG[D.city]+'</svg></div>'+
+   '<img class="photo" loading="lazy" src="'+photoURL(D.photo)+'" alt="'+D.city+'" onerror="this.style.display=\'none\'">'+
+   '<div class="stamp">'+stamp+'</div><div class="name">'+D.city+'</div></div>'+
+   '<div class="card" style="margin-top:-10px;position:relative;z-index:2"><div class="blurb">'+D.blurb+'</div>'+
+   '<div class="weather"><span class="wsun"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><g class="rays"><line x1="12" y1="1" x2="12" y2="3.5"/><line x1="12" y1="20.5" x2="12" y2="23"/><line x1="1" y1="12" x2="3.5" y2="12"/><line x1="20.5" y1="12" x2="23" y2="12"/><line x1="4" y1="4" x2="5.8" y2="5.8"/><line x1="18.2" y1="18.2" x2="20" y2="20"/><line x1="4" y1="20" x2="5.8" y2="18.2"/><line x1="18.2" y1="5.8" x2="20" y2="4"/></g></svg></span>'+
+   '<span class="wtemp">نهاراً ~'+W.hi+'° · ليلاً ~'+W.lo+'°</span><span class="wdesc">'+W.d+'</span></div>';
+  D.acts.forEach(function(a){var key=D.city+"::"+a.nm;var v=S.votes[key]||0;var voted=!!S.votes["_me_"+key];
    html+='<div class="acard"><div class="ai"><svg viewBox="0 0 24 24">'+(ICON[a.ic]||ICON.camera)+'</svg></div>'+
-     '<div class="meta"><div class="h"><span class="nm">'+a.nm+'</span><span class="cost">'+a.cost+'</span></div>'+
-     '<p>'+a.d+'</p><div class="acts">'+
-     '<button class="vote'+(voted?' voted':'')+'" data-k="'+key+'">👍 <span>'+v+'</span></button>'+
-     (a.link?'<a class="link" href="'+a.link+'" target="_blank" rel="noopener">الأسعار والحجز ↗</a>':'')+
-     '</div></div></div>';
+    '<div class="meta"><div class="h"><span class="nm">'+a.nm+'</span><span class="cost">'+a.cost+'</span></div><p>'+a.d+'</p>'+
+    '<div class="acts"><button class="vote'+(voted?' voted':'')+'" data-k="'+key+'">👍 <span>'+v+'</span></button>'+
+    (a.link?'<a class="link" href="'+a.link+'" target="_blank" rel="noopener">الأسعار والحجز ↗</a>':'')+'</div></div></div>';
   });
-  html+='</div>';sec.innerHTML=html;box.appendChild(sec);
- });
+  html+='</div>';sec.innerHTML=html;box.appendChild(sec);});
  box.querySelectorAll(".vote").forEach(function(b){b.addEventListener("click",function(){var key=b.dataset.k;
    if(S.votes["_me_"+key]){S.votes[key]=Math.max(0,(S.votes[key]||0)-1);delete S.votes["_me_"+key];}
    else{S.votes[key]=(S.votes[key]||0)+1;S.votes["_me_"+key]=1;b.classList.add("bump");}
-   save();var span=b.querySelector("span");span.textContent=S.votes[key]||0;b.classList.toggle("voted",!!S.votes["_me_"+key]);});});
-}
+   save();b.querySelector("span").textContent=S.votes[key]||0;b.classList.toggle("voted",!!S.votes["_me_"+key]);});});}
 
-var DAYS=[
- {d:17,m:"خميس",w:"الوصول لشبونة",c:"لشبونة",ico:"لشبونة",p:"طيران من الرياض بترانزيت واحد. راحة ومشي حر بالباكسا وألفاما.",t:"مجاني"},
- {d:18,m:"جمعة",w:"لشبونة",c:"لشبونة",ico:"لشبونة",p:"جولة مشي حرة، ترام 28، الميرادورات والإطلالات.",t:"اقتصادي"},
- {d:19,m:"سبت",w:"لشبونة / سينترا",c:"رحلة يوم",ico:"لشبونة",p:"قطار محلي لسينترا (~€5)، قصر بينا والحدائق.",t:""},
- {d:20,m:"أحد",w:"لشبونة ← مدريد",c:"طيران",ico:"مدريد",p:"رحلة Ryanair صباحية. العصر: بلازا مايور وغران فيا.",t:"~€30–50"},
- {d:21,m:"إثنين",w:"مدريد",c:"مدريد",ico:"مدريد",p:"برادو مجاني 6–8م، ريينا صوفيا مجاني 7–9م، القصر الملكي.",t:"مجاني مساءً"},
- {d:22,m:"ثلاثاء",w:"مدريد ← قرطبة ← غرناطة",c:"قطار + باص",ico:"قرطبة",p:"قطار سريع لقرطبة، جولة المسجد-الكاتدرائية، ثم باص ALSA لغرناطة.",t:""},
- {d:23,m:"أربعاء",w:"غرناطة",c:"غرناطة",ico:"غرناطة",p:"قصر الحمراء صباحاً، ثم البيازين وغروب ميرادور سان نيكولاس.",t:""},
- {d:24,m:"خميس",w:"غرناطة ← برشلونة",c:"طيران",ico:"برشلونة",p:"رحلة Vueling/Ryanair. العصر: الحي القوطي ولا رامبلا.",t:"~€30–60"},
- {d:25,m:"جمعة",w:"برشلونة",c:"برشلونة",ico:"برشلونة",p:"ساغرادا فاميليا، بارك غويل، حي غراسيا، الشاطئ.",t:""},
- {d:26,m:"سبت",w:"برشلونة ← الرياض",c:"المغادرة",ico:"برشلونة",p:"صباح حر / تسوّق، ثم المطار.",t:""}
-];
-function renderTimeline(){var box=document.getElementById("timeline");box.innerHTML="";
- var start=(MODES[S.mode]||MODES.late).start;
- DAYS.forEach(function(x,i){var row=document.createElement("div");row.className="day";
-  var dayNum=start+i; var where=x.w+(dayNum===23?" — اليوم الوطني 🇸🇦":"");
+function renderTimeline(){var box=document.getElementById("timeline");box.innerHTML="";var start=T().start;
+ T().days.forEach(function(x,i){var row=document.createElement("div");row.className="day";var dayNum=start+i;
+  var where=x.w+(dayNum===23?" — اليوم الوطني 🇸🇦":"");
   row.innerHTML='<div class="daynum"><div class="ico"><svg viewBox="0 0 100 90">'+SVG[x.ico]+'</svg></div><div class="d">'+dayNum+'</div><div class="m">سبتمبر · '+x.m+'</div></div>'+
    '<div class="body"><div class="where">'+where+'<span>'+x.c+'</span></div><p>'+x.p+(x.t?'<span class="tag">'+x.t+'</span>':'')+'</p></div>';
   box.appendChild(row);});}
 
-function renderTasks(){var box=document.getElementById("taskList");box.innerHTML="";var done=0;
- TASKS.forEach(function(it){if(S.tasksDone[it.id])done++;
-  var row=document.createElement("label");row.className="task"+(S.tasksDone[it.id]?" done":"");
+function renderTasks(){var box=document.getElementById("taskList");box.innerHTML="";var list=T().tasks,done=0;
+ list.forEach(function(it){if(S.tasksDone[it.id])done++;var row=document.createElement("label");row.className="task"+(S.tasksDone[it.id]?" done":"");
   row.innerHTML='<input type="checkbox" '+(S.tasksDone[it.id]?"checked":"")+'><span style="flex:1"><span class="t">'+it.t+'</span><br><span class="d">'+it.d+'</span>'+(it.link?' · <a href="'+it.link+'" target="_blank" rel="noopener">رابط ↗</a>':'')+'</span>';
-  row.querySelector("input").addEventListener("change",function(){S.tasksDone[it.id]=this.checked;save();renderTasks();});
-  box.appendChild(row);});
- var pct=Math.round(done/TASKS.length*100);document.getElementById("taskbar").style.width=pct+"%";}
+  row.querySelector("input").addEventListener("change",function(){S.tasksDone[it.id]=this.checked;save();renderTasks();});box.appendChild(row);});
+ document.getElementById("taskbar").style.width=Math.round(done/list.length*100)+"%";}
 
 function fmt(n){return "€"+Math.round(n).toLocaleString("en-US");}
-function renderCosts(){var box=document.getElementById("costInputs");box.innerHTML="";
- Object.keys(S.costs).forEach(function(cat){var row=document.createElement("div");row.className="costrow";
-  row.innerHTML='<label>'+cat+'<span class="hint">'+(costHints[cat]||"")+'</span></label><span class="euro"><input type="number" min="0" value="'+S.costs[cat]+'"></span>';
-  row.querySelector("input").addEventListener("input",function(){S.costs[cat]=parseFloat(this.value)||0;save();calc();});box.appendChild(row);});
+function renderCosts(){var C=S.costs[S.trip],SH=S.shop[S.trip];
+ var box=document.getElementById("costInputs");box.innerHTML="";
+ Object.keys(C).forEach(function(cat){var row=document.createElement("div");row.className="costrow";
+  row.innerHTML='<label>'+cat+'<span class="hint">'+(costHints[cat]||"")+'</span></label><span class="euro"><input type="number" min="0" value="'+C[cat]+'"></span>';
+  row.querySelector("input").addEventListener("input",function(){C[cat]=parseFloat(this.value)||0;save();calc();});box.appendChild(row);});
  var shop=document.getElementById("shopInputs");shop.innerHTML="";
- Object.keys(S.shop).forEach(function(city){var row=document.createElement("div");row.className="costrow";
-  row.innerHTML='<label>تسوّق '+city+'</label><span class="euro"><input type="number" min="0" value="'+S.shop[city]+'"></span>';
-  row.querySelector("input").addEventListener("input",function(){S.shop[city]=parseFloat(this.value)||0;save();calc();});shop.appendChild(row);});
+ Object.keys(SH).forEach(function(city){var row=document.createElement("div");row.className="costrow";
+  row.innerHTML='<label>تسوّق '+city+'</label><span class="euro"><input type="number" min="0" value="'+SH[city]+'"></span>';
+  row.querySelector("input").addEventListener("input",function(){SH[city]=parseFloat(this.value)||0;save();calc();});shop.appendChild(row);});
  document.getElementById("travelers").value=S.travelers;document.getElementById("rate").value=S.rate;calc();}
-function calc(){var per=0;Object.keys(S.costs).forEach(function(c){per+=S.costs[c];});var grp=per*(S.travelers||1);
- var shopT=0;Object.keys(S.shop).forEach(function(c){shopT+=S.shop[c];});
+function calc(){var C=S.costs[S.trip],SH=S.shop[S.trip];var per=0;Object.keys(C).forEach(function(c){per+=C[c];});
+ var grp=per*(S.travelers||1);var shopT=0;Object.keys(SH).forEach(function(c){shopT+=SH[c];});
  document.getElementById("perPerson").textContent=fmt(per);document.getElementById("groupTotal").textContent=fmt(grp);
  document.getElementById("shopTotal").textContent=fmt(shopT);
- var ob=document.getElementById("ovBudget");ob.dataset.count=Math.round(per);ob.textContent=Math.round(per).toLocaleString("en-US");
+ var ob=document.getElementById("ovBudget");countUp(ob,Math.round(per),700);
  document.getElementById("heroBudget").textContent=Math.round(per).toLocaleString("en-US");
  var r=S.rate||0;document.getElementById("sarLine").textContent="≈ "+Math.round(per*r).toLocaleString("en-US")+" ريال/شخص · "+Math.round(grp*r).toLocaleString("en-US")+" ريال للمجموعة";}
+
+function applyTrip(){var t=T();
+ document.getElementById("heroBadge").textContent=t.badge;
+ document.getElementById("heroTitle").innerHTML=t.title;
+ document.getElementById("heroLede").textContent=t.lede;
+ document.getElementById("heroDates").textContent=t.dates;
+ document.getElementById("heroCount").textContent=t.dest.length;
+ document.getElementById("cmpnote").textContent=t.note;
+ document.querySelectorAll(".toggle button").forEach(function(b){b.classList.toggle("active",b.dataset.trip===S.trip);});
+ buildSkyline();renderWhy();renderRoute();renderDest();renderTimeline();renderTasks();renderCosts();
+ var sk=document.getElementById("skyline");sk.classList.remove("draw");void sk.offsetWidth;sk.classList.add("draw");
+}
 
 function initTabs(){var tabs=document.querySelectorAll(".tab");tabs.forEach(function(t){t.addEventListener("click",function(){
  tabs.forEach(function(x){x.classList.remove("active");});t.classList.add("active");
  document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active");});
  var pg=document.getElementById(t.dataset.tab);pg.classList.add("active");window.scrollTo(0,0);animateIn(pg);});});}
 
-function applyMode(){
- var M=MODES[S.mode]||MODES.late;
- document.getElementById("heroBadge").textContent=M.badge;
- document.getElementById("heroDates").textContent=M.dates;
- document.getElementById("cmpnote").textContent=M.note;
- document.querySelectorAll(".toggle button").forEach(function(b){b.classList.toggle("active",b.dataset.mode===S.mode);});
- renderDest();renderTimeline();
-}
 document.querySelectorAll(".toggle button").forEach(function(b){b.addEventListener("click",function(){
- S.mode=b.dataset.mode;save();applyMode();});});
+ if(S.trip===b.dataset.trip)return;S.trip=b.dataset.trip;save();applyTrip();
+ var ov=document.getElementById("ov");if(ov.classList.contains("active"))animateIn(ov);});});
 
-load();buildSkyline();initTabs();applyMode();renderTasks();renderCosts();
-animateIn(document.getElementById("ov"));
+load();initTabs();applyTrip();animateIn(document.getElementById("ov"));
 document.getElementById("travelers").addEventListener("input",function(){S.travelers=parseInt(this.value)||1;save();calc();});
 document.getElementById("rate").addEventListener("input",function(){S.rate=parseFloat(this.value)||0;save();calc();});
-document.getElementById("resetBtn").addEventListener("click",function(){if(confirm("متأكد؟ بترجع كل البيانات لوضعها الأصلي.")){localStorage.removeItem(KEY);load();applyMode();renderTasks();renderCosts();}});
+document.getElementById("resetBtn").addEventListener("click",function(){if(confirm("متأكد؟ بترجع كل البيانات لوضعها الأصلي.")){localStorage.removeItem(KEY);load();applyTrip();}});
 </script>
 </body>
 </html>
