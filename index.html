@@ -77,6 +77,15 @@
   .postcard .name{position:absolute;inset-inline-start:18px;bottom:14px;z-index:2;color:#fff;font-size:26px;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.35)}
   .postcard .stamp{position:absolute;top:14px;inset-inline-end:14px;z-index:2;background:rgba(255,255,255,.9);color:var(--clay);font-weight:800;font-size:11px;letter-spacing:.1em;padding:5px 10px;border-radius:8px}
   .blurb{padding:14px 16px 2px;color:#4a443d;font-size:15px}
+  .weather{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:4px 16px 12px}
+  .weather .wsun{width:24px;height:24px;flex:0 0 auto}
+  .weather .wsun svg{width:24px;height:24px}
+  .weather .wsun svg circle{fill:#F2C230;stroke:none}
+  .weather .wsun svg line{stroke:#E0A21E;stroke-width:2;stroke-linecap:round}
+  .weather .wsun svg .rays{transform-origin:12px 12px;animation:spin 16s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .weather .wtemp{font-weight:800;color:var(--clay);font-size:14px}
+  .weather .wdesc{color:var(--muted);font-size:13px}
 
   /* activity rich card */
   .acard{display:flex;gap:13px;padding:15px 16px;border-top:1px solid var(--line)}
@@ -238,6 +247,7 @@ var ICON={
 var DEST=[
  {city:"لشبونة",stamp:"يوم 1–3",sky:["#3C7E9E","#7FB6CE"],photo:"Torre_de_Belém_April_2009-4a.jpg",
   blurb:"عاصمة على سبع تلال، ترام أصفر يتسلّق الأزقة، وموسيقى الفادو مساءً. بوابة المستكشفين البرتغاليين وواحدة من أرخص عواصم أوروبا الغربية.",
+  weather:{hi:26,lo:17,d:"معتدل ومشمس، مطر نادر"},
   acts:[
    {ic:"tower",nm:"برج بيليم",cost:"≈ €8",d:"حصن مانويلي على نهر تاجة ورمز عصر الاكتشافات — أيقونة لشبونة.",link:"https://www.patrimoniocultural.gov.pt"},
    {ic:"palace",nm:"قصر سينترا (بينا)",cost:"≈ €14 +€5 قطار",d:"قصر خرافي بألوان زاهية وسط غابة جبلية — رحلة يوم سهلة بالقطار.",link:"https://www.parquesdesintra.pt"},
@@ -247,6 +257,7 @@ var DEST=[
   ]},
  {city:"مدريد",stamp:"يوم 4–5",sky:["#C28A2E","#E6BE63"],photo:"Palacio_de_Oriente_(Madrid)_06.jpg",
   blurb:"قلب إسبانيا النابض: متاحف عالمية، ساحات أنيقة، وحياة مسائية لا تنام — وكثير من متاحفها مجاني في ساعات المساء.",
+  weather:{hi:27,lo:14,d:"نهار دافئ وليل بارد، جاف"},
   acts:[
    {ic:"palace",nm:"القصر الملكي",cost:"≈ €14",d:"أكبر قصر ملكي وظيفي في أوروبا الغربية بأبهة لا تُفوّت.",link:"https://www.patrimonionacional.es"},
    {ic:"museum",nm:"متحف برادو",cost:"مجاني 6–8م",d:"من أعظم متاحف الفن في العالم — فيلاسكيز وغويا. مجاني مساءً.",link:"https://www.museodelprado.es"},
@@ -256,6 +267,7 @@ var DEST=[
   ]},
  {city:"قرطبة",stamp:"يوم 6",sky:["#B24A2E","#DA7E54"],photo:"Mezquita_de_Córdoba_(2).jpg",
   blurb:"جوهرة الأندلس: مدينة كانت يوماً من أكبر مدن أوروبا، وفيها أعجوبة معمارية لا مثيل لها — بحر أقواس المسجد-الكاتدرائية.",
+  weather:{hi:30,lo:15,d:"حارّ نهاراً — خذ ماء وقبعة"},
   acts:[
    {ic:"mosque",nm:"المسجد-الكاتدرائية",cost:"≈ €13",d:"أقواس حمراء وبيضاء تمتد كالبحر — من أروع المعالم في العالم.",link:"https://mezquita-catedraldecordoba.es"},
    {ic:"camera",nm:"الحي اليهودي (خوديريا)",cost:"مجاني",d:"أزقة بيضاء وأفنية مزهرة وأجواء أندلسية أصيلة.",link:""},
@@ -263,6 +275,7 @@ var DEST=[
   ]},
  {city:"غرناطة",stamp:"يوم 7 · اليوم الوطني",sky:["#8E5481","#C187AC"],photo:"Alhambra_evening_panorama_Mirador_San_Nicolas_sRGB.jpg",
   blurb:"آخر معاقل الأندلس وأجملها: قصر الحمراء يطلّ من تلّة، وحي البيازين العربي يقابله بغروبٍ لا يُنسى.",
+  weather:{hi:28,lo:13,d:"دافئ نهاراً، بارد ليلاً (ارتفاع)"},
   acts:[
    {ic:"fort",nm:"قصر الحمراء",cost:"≈ €18",d:"تحفة العمارة الإسلامية — قصور النصريين وحدائق جنة العريف. احجز مبكراً جداً.",link:"https://tickets.alhambra-patronato.es"},
    {ic:"camera",nm:"حي البيازين",cost:"مجاني",d:"الحي العربي القديم بأزقّته ومنازله البيضاء (تراث عالمي).",link:""},
@@ -271,6 +284,7 @@ var DEST=[
   ]},
  {city:"برشلونة",stamp:"يوم 8–10",sky:["#3E7C63","#6FB191"],photo:"Sagrada_Familia_01.jpg",
   blurb:"مدينة غاودي والبحر: عمارة سريالية، أحياء نابضة، وشواطئ متوسطية — ختام مثالي للرحلة.",
+  weather:{hi:26,lo:18,d:"دافئ ورطب، البحر ~23°"},
   acts:[
    {ic:"church",nm:"ساغرادا فاميليا",cost:"≈ €26",d:"تحفة غاودي غير المكتملة وأشهر كنيسة في العالم. احجز مسبقاً.",link:"https://sagradafamilia.org"},
    {ic:"park",nm:"بارك غويل",cost:"≈ €10",d:"حديقة غاودي بالفسيفساء الملوّنة وإطلالة على المدينة.",link:"https://parkguell.barcelona"},
@@ -325,7 +339,10 @@ function renderDest(){
     '<img class="photo" loading="lazy" src="'+photoURL(D.photo)+'" alt="'+D.city+'" onerror="this.style.display=\'none\'">'+
     '<div class="stamp">'+D.stamp+'</div><div class="name">'+D.city+'</div></div>'+
     '<div class="card" style="margin-top:-10px;position:relative;z-index:2">'+
-    '<div class="blurb">'+D.blurb+'</div>';
+    '<div class="blurb">'+D.blurb+'</div>'+
+    '<div class="weather"><span class="wsun"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><g class="rays"><line x1="12" y1="1" x2="12" y2="3.5"/><line x1="12" y1="20.5" x2="12" y2="23"/><line x1="1" y1="12" x2="3.5" y2="12"/><line x1="20.5" y1="12" x2="23" y2="12"/><line x1="4" y1="4" x2="5.8" y2="5.8"/><line x1="18.2" y1="18.2" x2="20" y2="20"/><line x1="4" y1="20" x2="5.8" y2="18.2"/><line x1="18.2" y1="5.8" x2="20" y2="4"/></g></svg></span>'+
+    '<span class="wtemp">نهاراً ~'+D.weather.hi+'° · ليلاً ~'+D.weather.lo+'°</span>'+
+    '<span class="wdesc">'+D.weather.d+'</span></div>';
   D.acts.forEach(function(a){
    var key=D.city+"::"+a.nm;var v=S.votes[key]||0;var voted=!!S.votes["_me_"+key];
    html+='<div class="acard"><div class="ai"><svg viewBox="0 0 24 24">'+(ICON[a.ic]||ICON.camera)+'</svg></div>'+
